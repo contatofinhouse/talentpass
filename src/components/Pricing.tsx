@@ -1,143 +1,148 @@
-import { Check } from "lucide-react";
+import { Check, ArrowRight, Building2, UserCheck, Landmark } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
-const plans = [
+const productLines = [
   {
-    name: "Teams",
-    icon: "🟣",
-    price: "R$ 49",
-    period: "/mês",
-    subtitle: "(até 40 colaboradores)",
-    additional: "+ R$ 0,99 por colaborador adicional",
-    description: "Microlearning corporativo para equipes que querem crescer juntas.",
-    features: [
-      "Mais de 100 aulas com vídeos, testes, mapas mentais e resumos",
-      "Painel de acompanhamento da equipe",
-      "Trilhas personalizadas por competência",
-      "Relatórios de progresso mensais",
-      "Suporte prioritário",
-    ],
-    idealFor: "pequenas e médias empresas, times de vendas, agências e startups",
-    cta: "Começar agora",
-    highlight: true,
+    title: "Crédito Consignado & Troca de Dívida",
+    context: "Para quem sofre com juros de cartão ou cheque especial",
+    detail: "Substituição de dívidas acima de 9% a.m. por linhas corporativas muito mais leves.",
   },
   {
-    name: "Enterprise",
-    icon: "⚫",
-    price: "Sob consulta",
-    period: "",
-    description: "Treinamento corporativo em larga escala, com integração total.",
-    features: [
-      "Tudo do plano Teams",
-      "Licenciamento para 300+ colaboradores",
-      "Integração com base de conhecimento interna do cliente",
-      "Exportação avançada de vídeos e trilhas em SCORM/xAPI",
-      "Personalização de identidade visual e trilhas",
-      "API para integração com LMS corporativo",
-      "Suporte técnico dedicado e onboarding completo",
-    ],
-    idealFor: "grandes empresas e organizações com programas internos de desenvolvimento",
-    cta: "Falar com especialista",
-    highlight: false,
+    title: "Crédito Imobiliário & Home Equity",
+    context: "Para quem quer comprar imóvel ou reduzir prestação atual",
+    detail: "Comparativo multibancos de financiamento, portabilidade gratuita e garantia de imóvel.",
   },
-];
-
-const benefits = [
-  "Teste gratuito de 14 dias (sem cartão)",
-  "Novos conteúdos toda semana",
-  "Aulas curtas. Abordagem direta e aplicável ao mercado",
-  "Cancelamento a qualquer momento",
-  "Treinamentos modernos, criados com IA generativa do Google sob orientação e revisão de especialistas de mercado",
+  {
+    title: "Seguros & Proteção Familiar",
+    context: "Para quem possui filhos ou dependentes descobertos",
+    detail: "Seguro de vida, doenças graves, renda protegida e auto com tarifas coletivas.",
+  },
+  {
+    title: "Investimentos, Reserva & Consultoria 1:1",
+    context: "Para quem já poupa e quer multiplicar patrimônio",
+    detail: "Reserva Selic, renda fixa institucional, previdência PGBL (dedução IR) e especialista 1:1.",
+  },
 ];
 
 const Pricing = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-20 lg:py-32">
-      <div className="container mx-auto px-4">
-        <div className="mb-16 text-center">
-          <h2 className="mb-4 text-4xl font-bold lg:text-5xl">Planos e Preços</h2>
-          <p className="mx-auto max-w-3xl text-lg text-muted-foreground">
-            Planos que se adaptam à sua rotina de aprendizado
+    <section id="modelo-custo-zero" className="py-16 sm:py-24 border-b">
+      <div className="container mx-auto px-4 space-y-12">
+        <div className="max-w-3xl space-y-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-accent">
+            Transparência Total • Alinhamento de Interesses
           </p>
-          <p className="mx-auto mt-2 max-w-3xl text-base text-muted-foreground">
-            Escolha o plano ideal para a sua empresa. Acesso imediato, 14 dias para teste gratuito, sem fidelidade e
-            evolução contínua.
+          <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
+            Por que o TalentPass custa R$ 0 para a empresa e R$ 0 para o colaborador?
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            Eliminamos a mensalidade SaaS para que qualquer RH consiga aprovar o benefício hoje, sem disputa de
+            orçamento. Nossa receita vem exclusivamente das instituições financeiras parceiras quando o colaborador
+            escolhe voluntariamente uma oferta mais vantajosa.
           </p>
         </div>
 
-        <div className="mb-12 grid gap-8 lg:grid-cols-2">
-          {plans.map((plan, index) => (
-            <Card
-              key={index}
-              className={`relative flex flex-col ${
-                plan.highlight ? "border-primary shadow-[0_8px_30px_0_hsl(var(--primary)/0.25)]" : ""
-              }`}
-            >
-              {plan.highlight && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-primary to-accent px-4 py-1 text-sm font-semibold text-white shadow-lg">
-                  Mais Popular
-                </div>
-              )}
-
-              <CardHeader className="pb-8 pt-6">
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="text-3xl">{plan.icon}</span>
-                  <CardTitle className="text-2xl">{plan.name}</CardTitle>
-                </div>
-                <CardDescription className="text-base">{plan.description}</CardDescription>
-                <div className="mt-4">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-bold">{plan.price}</span>
-                    <span className="text-muted-foreground">{plan.period}</span>
-                  </div>
-                  {plan.subtitle && <p className="mt-1 text-sm text-muted-foreground">{plan.subtitle}</p>}
-                  {plan.additional && <p className="mt-1 text-sm text-muted-foreground">{plan.additional}</p>}
-                </div>
-              </CardHeader>
-
-              <CardContent className="flex-1">
-                <ul className="space-y-3">
-                  {plan.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                      <span className="text-sm">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 rounded-lg bg-muted/50 p-4">
-                  <p className="text-xs text-muted-foreground">
-                    <span className="font-semibold">Ideal para:</span> {plan.idealFor}
-                  </p>
-                </div>
-              </CardContent>
-
-              <CardFooter className="pt-4">
-                <Button
-                  variant={plan.highlight ? "hero" : "default"}
-                  size="lg"
-                  className="w-full"
-                  onClick={() => navigate("/signup")}
-                >
-                  {plan.cta}
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-
-        <div className="mx-auto max-w-3xl rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 p-8">
-          <h3 className="mb-6 text-center text-xl font-bold">✨ Todos os planos incluem:</h3>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {benefits.map((benefit, index) => (
-              <div key={index} className="flex items-center gap-2">
-                <Check className="h-5 w-5 shrink-0 text-primary" />
-                <span className="text-sm">{benefit}</span>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+          {/* Card Plano Corporativo R$ 0 */}
+          <div className="lg:col-span-5 rounded-2xl border-2 border-primary bg-card p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary">
+                  <Building2 className="h-4 w-4" />
+                  Parceria Corporativa RH
+                </span>
+                <span className="rounded-md bg-accent/15 px-2.5 py-1 text-xs font-bold text-accent">
+                  Isento de Mensalidade
+                </span>
               </div>
-            ))}
+
+              <div className="flex items-baseline gap-2">
+                <span className="font-mono-num text-4xl font-extrabold">R$ 0</span>
+                <span className="text-sm text-muted-foreground">/mês • colaboradores ilimitados</span>
+              </div>
+
+              <p className="text-sm text-muted-foreground">
+                Tudo o que seu RH precisa para apoiar o bem-estar financeiro da equipe e documentar ações preventivas na
+                NR-1.
+              </p>
+
+              <ul className="space-y-2.5 pt-2 border-t text-sm">
+                {[
+                  "Raio-X de Saúde Financeira e Nível de Estresse ilimitado",
+                  "Organizador salarial 50/30/20 e simuladores práticos",
+                  "Pílulas educativas de 5 min sobre dívidas, reserva e patrimônio",
+                  "1ª Sessão 1:1 confidencial com consultor financeiro inclusa",
+                  "Importação rápida de elegíveis por CSV ou link da empresa",
+                  "Relatório agregado LGPD de conformidade NR-1 / Lei 14.831",
+                ].map((feat) => (
+                  <li key={feat} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-2.5 pt-2">
+              <Button
+                id="pricing-btn-activate-free"
+                size="lg"
+                className="w-full font-semibold"
+                onClick={() => navigate("/signup")}
+              >
+                Liberar benefício gratuito na empresa
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              <p className="text-center text-xs text-muted-foreground">
+                Sem cartão de crédito • Sem contrato de fidelidade
+              </p>
+            </div>
+          </div>
+
+          {/* Como o Ecossistema se Sustenta */}
+          <div className="lg:col-span-7 rounded-2xl border bg-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                <Landmark className="h-4 w-4 text-primary" />
+                Motor de Sustentabilidade (Embedded Finance)
+              </div>
+              <h3 className="text-xl font-bold">
+                Ofertas recomendadas apenas quando melhoram a vida financeira do colaborador
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                Nada de spam bancário: o algoritmo de planejamento só destaca produtos coerentes com o diagnóstico atual
+                de cada pessoa.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {productLines.map((line) => (
+                <div key={line.title} className="rounded-xl border bg-background p-4 space-y-1.5">
+                  <div className="text-xs font-semibold text-primary">{line.context}</div>
+                  <div className="text-sm font-bold">{line.title}</div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{line.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-secondary/60 p-4 text-xs">
+              <div className="flex items-center gap-2 font-medium">
+                <UserCheck className="h-4 w-4 text-accent shrink-0" />
+                <span>Quer ver exatamente como as recomendações aparecem para o seu time?</span>
+              </div>
+              <Button
+                id="pricing-btn-see-demo"
+                variant="outline"
+                size="sm"
+                className="bg-card text-xs font-semibold"
+                onClick={() => navigate("/demo")}
+              >
+                Abrir simulador do colaborador
+              </Button>
+            </div>
           </div>
         </div>
       </div>

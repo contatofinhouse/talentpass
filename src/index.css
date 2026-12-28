@@ -2,104 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --background: 210 25% 98%;
+    --foreground: 218 42% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 218 42% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 218 42% 11%;
 
-    --primary: 221 83% 53%;
+    /* Azul Institucional Fintech + Esmeralda Saúde Financeira */
+    --primary: 213 82% 33%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 221 83% 63%;
+    --primary-glow: 213 78% 42%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 210 28% 94%;
+    --secondary-foreground: 218 42% 15%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 210 24% 94%;
+    --muted-foreground: 215 18% 42%;
 
-    --accent: 271 81% 56%;
+    --accent: 158 64% 34%;
     --accent-foreground: 0 0% 100%;
-    --accent-glow: 271 81% 66%;
+    --accent-glow: 158 60% 42%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 76% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
+    --border: 214 24% 88%;
+    --input: 214 24% 88%;
+    --ring: 213 82% 33%;
 
     --radius: 0.75rem;
 
-    --gradient-hero: linear-gradient(135deg, hsl(221 83% 53%), hsl(271 81% 56%));
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 40% 98%));
-    --shadow-elegant: 0 10px 40px -10px hsl(221 83% 53% / 0.2);
-    --shadow-hover: 0 20px 50px -10px hsl(221 83% 53% / 0.3);
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --gradient-hero: linear-gradient(135deg, hsl(213 82% 33%), hsl(158 64% 34%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 25% 99%));
+    --shadow-elegant: 0 12px 32px -12px hsl(218 42% 11% / 0.08);
+    --shadow-hover: 0 18px 40px -12px hsl(218 42% 11% / 0.14);
+    --transition-smooth: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5% 26%;
-    --sidebar-primary: 240 6% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 5% 96%;
-    --sidebar-accent-foreground: 240 6% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 221 83% 53%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 218 32% 20%;
+    --sidebar-primary: 213 82% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 25% 95%;
+    --sidebar-accent-foreground: 218 42% 11%;
+    --sidebar-border: 214 24% 89%;
+    --sidebar-ring: 213 82% 33%;
   }
 
   .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
+    --background: 220 35% 9%;
+    --foreground: 210 30% 96%;
 
-    --card: 222 47% 13%;
-    --card-foreground: 210 40% 98%;
+    --card: 220 32% 12%;
+    --card-foreground: 210 30% 96%;
 
-    --popover: 222 47% 13%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 32% 12%;
+    --popover-foreground: 210 30% 96%;
 
-    --primary: 221 83% 53%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 221 83% 63%;
+    --primary: 210 86% 56%;
+    --primary-foreground: 220 35% 9%;
+    --primary-glow: 210 86% 64%;
 
-    --secondary: 217 33% 18%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 218 26% 17%;
+    --secondary-foreground: 210 30% 96%;
 
-    --muted: 217 33% 18%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 218 26% 17%;
+    --muted-foreground: 215 18% 66%;
 
-    --accent: 271 81% 56%;
-    --accent-foreground: 0 0% 100%;
-    --accent-glow: 271 81% 66%;
+    --accent: 158 60% 42%;
+    --accent-foreground: 220 35% 9%;
+    --accent-glow: 158 60% 50%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 65% 42%;
+    --destructive-foreground: 210 30% 98%;
 
-    --border: 217 33% 18%;
-    --input: 217 33% 18%;
-    --ring: 221 83% 53%;
+    --border: 218 25% 20%;
+    --input: 218 25% 20%;
+    --ring: 210 86% 56%;
 
-    --gradient-hero: linear-gradient(135deg, hsl(221 83% 53%), hsl(271 81% 56%));
-    --gradient-card: linear-gradient(180deg, hsl(222 47% 13%), hsl(217 33% 15%));
-    --shadow-elegant: 0 10px 40px -10px hsl(221 83% 53% / 0.3);
-    --shadow-hover: 0 20px 50px -10px hsl(221 83% 53% / 0.4);
-    
-    --sidebar-background: 240 6% 10%;
-    --sidebar-foreground: 240 5% 96%;
-    --sidebar-primary: 221 83% 53%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 4% 16%;
-    --sidebar-accent-foreground: 240 5% 96%;
-    --sidebar-border: 240 4% 16%;
-    --sidebar-ring: 221 83% 53%;
+    --sidebar-background: 220 35% 10%;
+    --sidebar-foreground: 210 25% 92%;
+    --sidebar-primary: 210 86% 56%;
+    --sidebar-primary-foreground: 220 35% 9%;
+    --sidebar-accent: 218 26% 16%;
+    --sidebar-accent-foreground: 210 25% 96%;
+    --sidebar-border: 218 25% 18%;
+    --sidebar-ring: 210 86% 56%;
   }
 }
 
@@ -110,9 +102,26 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-bold tracking-tight;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
   }
 }

@@ -1,8 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Categories from "@/components/Categories";
-import ContentShowcase from "@/components/ContentShowcase";
 import Benefits from "@/components/Benefits";
+import Categories from "@/components/Categories";
 import Pricing from "@/components/Pricing";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
@@ -10,22 +9,15 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <Navbar />
-      <Hero />
-      <div id="categorias">
-        <Categories />
-      </div>
-      <div id="conteudo">
-        <ContentShowcase />
-      </div>
-      <div id="beneficios">
+      <main className="flex-1">
+        <Hero />
         <Benefits />
-      </div>
-      <div id="planos">
+        <Categories />
         <Pricing />
-      </div>
-      <CTA />
+        <CTA />
+      </main>
       <Footer />
       <WhatsAppButton />
     </div>
