@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import BrandLogo from "@/components/BrandLogo";
 import EmployeeDashboard from "@/pages/EmployeeDashboard";
 import ManagerDashboard from "@/pages/ManagerDashboard";
 import AdminLeadsDashboard from "@/pages/AdminLeadsDashboard";
@@ -26,13 +27,7 @@ const DemoPlayground = () => {
                 <ArrowLeft className="mr-1 h-4 w-4" />
                 Voltar
               </Button>
-              <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                  <Sparkles className="h-3.5 w-3.5" />
-                </div>
-                <span className="font-display text-base font-bold">talentpass</span>
-                <span className="hidden sm:inline text-xs text-muted-foreground">• Demo Interativa</span>
-              </div>
+              <BrandLogo size="sm" badge="Demo" />
             </div>
 
             <Button

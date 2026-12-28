@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Sparkles, Lock, Loader2 } from "lucide-react";
+import { Lock, Loader2 } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -88,12 +89,9 @@ const EmployeeSelfSignup = () => {
           <button
             type="button"
             onClick={() => navigate("/")}
-            className="flex items-center gap-2 text-left"
+            className="flex items-center text-left"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <span className="font-display text-lg font-bold">talentpass</span>
+            <BrandLogo size="sm" />
           </button>
           <h1 className="font-display text-2xl sm:text-3xl font-bold pt-1">
             Ativar Meu Plano de Prosperidade

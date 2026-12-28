@@ -1,5 +1,5 @@
-import { Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
+import BrandLogo from "@/components/BrandLogo";
 
 const Footer = () => {
   return (
@@ -7,12 +7,7 @@ const Footer = () => {
       <div className="container mx-auto py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <span className="font-display text-lg font-bold tracking-tight">talentpass</span>
-            </div>
+            <BrandLogo size="sm" />
             <p className="text-xs leading-relaxed text-muted-foreground">
               Prosperidade financeira e saúde emocional para empresas modernas. Adequação à NR-1 e Lei 14.831/24 a custo
               zero para o RH.

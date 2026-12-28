@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import Papa from "papaparse";
 import {
   Loader2,
-  Sparkles,
   Key,
   Trash2,
   Upload,
@@ -15,6 +14,7 @@ import {
   Lock,
   CheckCircle2,
 } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 import { supabase } from "@/integrations/supabase";
 import { useProfile } from "@/hooks/useProfile";
 import { useAuth } from "@/hooks/useAuth";
@@ -256,14 +256,9 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
       {!demoMode && (
         <header className="no-print sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
           <div className="container mx-auto flex h-16 items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <div>
-                <div className="font-display text-base font-bold leading-none">talentpass • RH</div>
-                <div className="text-[11px] text-muted-foreground mt-0.5">{companyName}</div>
-              </div>
+            <div>
+              <BrandLogo size="sm" badge="RH" />
+              <div className="text-[11px] text-muted-foreground mt-0.5 pl-10">{companyName}</div>
             </div>
 
             <div className="flex items-center gap-2">

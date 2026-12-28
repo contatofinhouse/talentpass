@@ -6,7 +6,8 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -70,12 +71,9 @@ const Auth = () => {
           <button
             type="button"
             onClick={() => navigate("/")}
-            className="flex items-center gap-2 text-left"
+            className="flex items-center text-left"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <span className="font-display text-lg font-bold">talentpass</span>
+            <BrandLogo size="sm" />
           </button>
           <h1 className="font-display text-2xl sm:text-3xl font-bold pt-1">Que bom ter você aqui</h1>
           <p className="text-xs sm:text-sm text-muted-foreground">

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -23,19 +24,14 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between">
-        {/* Marca Elegante */}
+        {/* Marca Elegante Tp */}
         <button
           type="button"
           id="nav-brand-home"
-          className="flex items-center gap-2.5 text-left"
+          className="flex items-center text-left"
           onClick={() => go("/")}
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
-            <Sparkles className="h-4 w-4" />
-          </div>
-          <span className="font-display text-xl font-bold tracking-tight text-foreground">
-            talentpass
-          </span>
+          <BrandLogo size="md" />
         </button>
 
         {/* Navegação Desktop */}

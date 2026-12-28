@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase";
+import BrandLogo from "@/components/BrandLogo";
 
 const Welcome = () => {
   const navigate = useNavigate();
@@ -20,8 +21,8 @@ const Welcome = () => {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-lg rounded-3xl bg-fortune-velvet p-7 sm:p-10 text-center space-y-6 shadow-xl text-white">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/15">
-          <Sparkles className="h-7 w-7 text-emerald-200" />
+        <div className="flex justify-center">
+          <BrandLogo size="lg" showText={false} inverted />
         </div>
 
         <div className="space-y-2">

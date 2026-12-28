@@ -6,7 +6,8 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { z } from "zod";
-import { Loader2, Sparkles, Check } from "lucide-react";
+import { Loader2, Check } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 const signupSchema = z.object({
   companyName: z.string().trim().min(2, "Informe o nome da empresa").max(100),
@@ -81,12 +82,9 @@ const Signup = () => {
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="flex items-center gap-2 text-left"
+              className="flex items-center text-left"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <Sparkles className="h-4 w-4" />
-              </div>
-              <span className="font-display text-lg font-bold">talentpass</span>
+              <BrandLogo size="sm" />
             </button>
             <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-primary">
               <Check className="h-3.5 w-3.5" />
