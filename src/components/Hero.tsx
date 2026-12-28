@@ -3,12 +3,34 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Lock, FileCheck2, HeartHandshake } from "lucide-react";
 
+// Rendimento médio habitual Estado de SP (IBGE / PNAD Contínua): R$ 4.380/mês
+const SP_AVG_MONTHLY_WAGE = 4380;
+
+export function calculateCompanyEbitdaGain(headcount: number) {
+  // 1. Economia com menor turnover voluntário:
+  // Turnover voluntário médio anual ~18%; custo de reposição/ramp-up = 1,5 salário nominal;
+  // Redução conservadora de 15% atribuída a programas de saúde financeira.
+  const replacementCost = SP_AVG_MONTHLY_WAGE * 1.5; // R$ 6.570
+  const turnoverSavings = Math.round(headcount * 0.18 * 0.15 * replacementCost);
+
+  // 2. Ganho de produtividade recuperada:
+  // ~60% da equipe com algum grau de distração financeira no expediente (ref. PwC);
+  // Recuperação conservadora de 1,8% sobre a massa salarial anual desse grupo.
+  const annualWagePerPerson = SP_AVG_MONTHLY_WAGE * 12; // R$ 52.560
+  const productivityGain = Math.round(headcount * 0.6 * annualWagePerPerson * 0.018);
+
+  return {
+    turnoverSavings,
+    productivityGain,
+    totalEbitda: turnoverSavings + productivityGain,
+  };
+}
+
 const Hero = () => {
   const navigate = useNavigate();
   const [headcount, setHeadcount] = useState(120);
 
-  const relievedPeople = Math.round(headcount * 0.68);
-  const annualSavings = Math.round(headcount * 0.28 * 4600);
+  const { turnoverSavings, productivityGain, totalEbitda } = calculateCompanyEbitdaGain(headcount);
 
   return (
     <section className="py-10 sm:py-20 border-b border-border/70">
@@ -17,16 +39,16 @@ const Hero = () => {
           {/* Mensagem Principal Editorial & Acolhedora */}
           <div className="lg:col-span-7 space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-              Bem-estar financeiro • Saúde emocional (NR-1) • Custo R$ 0
+              Planejamento Financeiro &amp; Previdência • NR-1 • Custo R$ 0
             </p>
 
-            <h1 className="font-display text-[2.1rem] font-bold leading-[1.13] text-foreground sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="font-display text-[2.05rem] font-bold leading-[1.13] text-foreground sm:text-5xl lg:text-[3.3rem]">
               Prosperidade e leveza financeira para quem faz sua empresa acontecer.
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Cuidar da saúde psicológica começa por tirar a equipe do sufoco. Ofereça planejamento financeiro
-              acolhedor, 100% sigiloso e alinhado à <strong>nova NR-1</strong> — sem nenhum custo para o RH.
+              Cuidar da saúde psicológica começa por tirar a equipe do sufoco. Ofereça planejamento financeiro e
+              previdenciário 100% sigiloso, alinhado à <strong>nova NR-1</strong> — sem nenhum custo para o RH.
             </p>
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
@@ -58,7 +80,7 @@ const Hero = () => {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <FileCheck2 className="h-4 w-4 text-primary" />
-                Relatório NR-1 &amp; Lei 14.831
+                Dossiê NR-1 &amp; Lei 14.831
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Lock className="h-4 w-4 text-primary" />
@@ -67,23 +89,23 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Card Verde Forte Fortuna: Simulador Lean para Gestoras de RH */}
-          <div className="lg:col-span-5 rounded-3xl bg-fortune-velvet p-6 sm:p-7 shadow-xl space-y-6">
+          {/* Card Verde Forte Fortuna: Simulador EBITDA para Gestores(as) de RH */}
+          <div className="lg:col-span-5 rounded-3xl bg-fortune-velvet p-6 sm:p-7 shadow-xl space-y-5">
             <div className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-200/90">
-                Simulador para Gestoras de RH
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-200/95">
+                Simulador para Gestores(as) de RH
               </span>
               <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
-                O impacto real na sua equipe
+                Retorno operacional para a empresa
               </h2>
             </div>
 
             <div className="space-y-3 rounded-2xl bg-white/10 p-4 backdrop-blur-sm">
               <div className="flex items-center justify-between text-sm">
                 <label htmlFor="hero-headcount-slider" className="text-emerald-100">
-                  Pessoas na empresa
+                  Colaboradores(as) na empresa
                 </label>
-                <span className="font-mono-num text-lg font-bold text-white">{headcount} pessoas</span>
+                <span className="font-mono-num text-lg font-bold text-white">{headcount} vidas</span>
               </div>
               <input
                 id="hero-headcount-slider"
@@ -97,26 +119,46 @@ const Hero = () => {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-white p-4 text-foreground">
-                <div className="text-xs text-muted-foreground">Custo para a empresa</div>
-                <div className="font-mono-num mt-1 text-2xl font-bold text-primary">R$ 0</div>
-                <div className="mt-0.5 text-[11px] text-muted-foreground">Sempre gratuito</div>
+            {/* Destaque Principal: EBITDA Adicional + Custo R$ 0 */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div className="sm:col-span-7 rounded-2xl bg-white p-4 text-foreground">
+                <div className="text-xs font-medium text-muted-foreground">EBITDA adicional estimado / ano*</div>
+                <div className="font-mono-num mt-1 text-2xl font-bold text-primary">
+                  + R$ {totalEbitda.toLocaleString("pt-BR")}
+                </div>
+                <div className="mt-0.5 text-[11px] text-muted-foreground">Retenção + produtividade</div>
               </div>
 
-              <div className="rounded-2xl bg-white/12 p-4 text-white">
-                <div className="text-xs text-emerald-100">Acolhimento emocional</div>
-                <div className="font-mono-num mt-1 text-2xl font-bold">~{relievedPeople}</div>
-                <div className="mt-0.5 text-[11px] text-emerald-200/90">Pessoas com menos ansiedade</div>
+              <div className="sm:col-span-5 rounded-2xl bg-white/12 p-4 text-white flex flex-col justify-between">
+                <div className="text-xs text-emerald-100">Custo para o RH</div>
+                <div className="font-mono-num mt-1 text-2xl font-bold">R$ 0</div>
+                <div className="mt-0.5 text-[11px] text-emerald-200/90">Isento sempre</div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/15 pt-4 text-xs sm:text-sm">
-              <span className="text-emerald-100">Juros poupados pelo time/ano:</span>
-              <span className="font-mono-num font-bold text-emerald-200">
-                R$ {annualSavings.toLocaleString("pt-BR")}
-              </span>
+            {/* Decomposição Executiva */}
+            <div className="space-y-1.5 border-t border-white/15 pt-3.5 text-xs">
+              <div className="flex items-center justify-between text-emerald-100">
+                <span>Menor turnover voluntário (-15%):</span>
+                <span className="font-mono-num font-semibold text-white">
+                  + R$ {turnoverSavings.toLocaleString("pt-BR")}/ano
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-emerald-100">
+                <span>Produtividade recuperada no expediente:</span>
+                <span className="font-mono-num font-semibold text-white">
+                  + R$ {productivityGain.toLocaleString("pt-BR")}/ano
+                </span>
+              </div>
             </div>
+
+            {/* Nota Metodológica com Asterisco */}
+            <p className="border-t border-white/10 pt-3 text-[10.5px] leading-relaxed text-emerald-100/80">
+              *Estimativa conservadora com base na média salarial habitual do Estado de SP (R$ 4.380/mês — IBGE/PNAD
+              Contínua), redução de 15% sobre turnover voluntário médio (18% a.a., custo de reposição de 1,5 salário) e
+              recuperação de 1,8% em horas produtivas antes dispersas por estresse financeiro (ref. PwC Employee
+              Financial Wellness).
+            </p>
           </div>
         </div>
       </div>

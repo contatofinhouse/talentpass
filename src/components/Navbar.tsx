@@ -1,19 +1,38 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const smoothScroll = (id: string) => {
+  const scrollToSection = (sectionId: string) => {
     setMobileOpen(false);
-    const element = document.querySelector(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const performScroll = () => {
+      const element = document.getElementById(sectionId);
+      if (!element) return;
+      const navbarOffset = 72; // Altura exata da navbar sticky + respiro visual
+      const top = element.getBoundingClientRect().top + window.scrollY - navbarOffset;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: "smooth",
+      });
+    };
+
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(performScroll, 120);
+      return;
     }
+
+    // Aguarda fechar eventual menu mobile para calcular o offset exato
+    requestAnimationFrame(() => {
+      requestAnimationFrame(performScroll);
+    });
   };
 
   const go = (path: string) => {
@@ -22,14 +41,20 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-md">
+    <nav className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between">
-        {/* Marca Elegante Tp */}
         <button
           type="button"
           id="nav-brand-home"
           className="flex items-center text-left"
-          onClick={() => go("/")}
+          onClick={() => {
+            setMobileOpen(false);
+            if (location.pathname === "/") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+              navigate("/");
+            }
+          }}
         >
           <BrandLogo size="md" />
         </button>
@@ -39,7 +64,7 @@ const Navbar = () => {
           <button
             type="button"
             id="nav-link-nr1"
-            onClick={() => smoothScroll("#nr1-saude-mental")}
+            onClick={() => scrollToSection("nr1-saude-mental")}
             className="font-medium text-muted-foreground transition-colors hover:text-primary"
           >
             Saúde Mental &amp; NR-1
@@ -47,7 +72,7 @@ const Navbar = () => {
           <button
             type="button"
             id="nav-link-como-funciona"
-            onClick={() => smoothScroll("#como-funciona")}
+            onClick={() => scrollToSection("como-funciona")}
             className="font-medium text-muted-foreground transition-colors hover:text-primary"
           >
             Como Funciona
@@ -55,7 +80,7 @@ const Navbar = () => {
           <button
             type="button"
             id="nav-link-custo-zero"
-            onClick={() => smoothScroll("#modelo-custo-zero")}
+            onClick={() => scrollToSection("modelo-custo-zero")}
             className="font-medium text-muted-foreground transition-colors hover:text-primary"
           >
             Custo Zero
@@ -109,21 +134,21 @@ const Navbar = () => {
           <div className="flex flex-col space-y-1 text-sm">
             <button
               type="button"
-              onClick={() => smoothScroll("#nr1-saude-mental")}
+              onClick={() => scrollToSection("nr1-saude-mental")}
               className="rounded-xl px-3 py-2.5 text-left font-medium hover:bg-secondary"
             >
               Saúde Emocional &amp; Lei NR-1
             </button>
             <button
               type="button"
-              onClick={() => smoothScroll("#como-funciona")}
+              onClick={() => scrollToSection("como-funciona")}
               className="rounded-xl px-3 py-2.5 text-left font-medium hover:bg-secondary"
             >
               Como Funciona
             </button>
             <button
               type="button"
-              onClick={() => smoothScroll("#modelo-custo-zero")}
+              onClick={() => scrollToSection("modelo-custo-zero")}
               className="rounded-xl px-3 py-2.5 text-left font-medium hover:bg-secondary"
             >
               Por que o custo é R$ 0?
@@ -149,7 +174,7 @@ const Navbar = () => {
               className="rounded-full h-11 text-xs font-semibold"
               onClick={() => go("/cadastro-colaborador")}
             >
-              Sou Colaboradora
+              Sou Colaborador(a)
             </Button>
           </div>
         </div>

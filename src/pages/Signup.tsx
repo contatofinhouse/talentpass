@@ -203,7 +203,7 @@ const Signup = () => {
               onClick={() => navigate("/cadastro-colaborador")}
               className="font-semibold text-primary hover:underline"
             >
-              Sou colaboradora (ativar meu plano)
+              Sou colaborador(a) (ativar meu plano)
             </button>
             <button
               type="button"

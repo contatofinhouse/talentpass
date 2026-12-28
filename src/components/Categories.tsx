@@ -3,25 +3,25 @@ const steps = [
     num: "01",
     title: "O RH libera o acesso em 3 minutos",
     description:
-      "Cadastre a empresa gratuitamente e compartilhe o link exclusivo ou suba sua lista CSV. Zero integração complexa.",
+      "Cadastre a empresa gratuitamente e compartilhe o link exclusivo ou suba sua lista em Excel/CSV. Zero integração complexa.",
   },
   {
     num: "02",
-    title: "Cada pessoa descobre seu plano ideal",
+    title: "Cada colaborador(a) monta seu plano",
     description:
-      "Em um espaço seguro e privado, sua equipe organiza o orçamento 50/30/20, mede a tranquilidade financeira e aprende em pílulas leves de 5 minutos.",
+      "Em um espaço seguro e privado, cada pessoa organiza o orçamento 50/30/20, simula sua previdência e aprende em pílulas leves de 5 minutos.",
   },
   {
     num: "03",
-    title: "Conquistas com taxas justas",
+    title: "Conquistas com taxas corporativas",
     description:
-      "Quando faz sentido para o bolso, o app destrava soluções com condições corporativas: troca de dívida cara, imóvel, proteção familiar e investimentos.",
+      "Quando faz sentido matemático, o app destrava soluções institucionais: troca de dívida cara, imóvel, proteção familiar, previdência PGBL/VGBL e investimentos.",
   },
 ];
 
 const Categories = () => {
   return (
-    <section id="como-funciona" className="py-14 sm:py-22 bg-secondary/45 border-b border-border/70">
+    <section id="como-funciona" className="scroll-mt-20 py-14 sm:py-22 bg-secondary/45 border-b border-border/70">
       <div className="container mx-auto space-y-10">
         <div className="max-w-xl space-y-2.5">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">

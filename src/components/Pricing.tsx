@@ -9,19 +9,19 @@ const solutions = [
     desc: "Troca juros sufocantes do cartão por parcelas leves que cabem na rotina.",
   },
   {
-    tag: "Sonho da casa própria",
+    tag: "Moradia & Patrimônio",
     title: "Crédito Imobiliário & Portabilidade",
     desc: "Compara todos os bancos para financiar ou reduzir a prestação atual.",
   },
   {
     tag: "Segurança para a família",
     title: "Seguros & Proteção de Renda",
-    desc: "Tranquilidade para quem tem filhos e dependentes, com valores corporativos.",
+    desc: "Tranquilidade para quem tem dependentes, com apólices coletivas mais acessíveis.",
   },
   {
-    tag: "Autonomia & Futuro",
-    title: "Investimentos & Consultoria 1:1",
-    desc: "Reserva de paz, previdência com restituição de IR e conversa individual com especialista.",
+    tag: "Aposentadoria & Futuro",
+    title: "Previdência PGBL/VGBL, Investimentos & 1:1",
+    desc: "Reserva Selic, planejamento previdenciário com restituição de IR e consultor(a) individual.",
   },
 ];
 
@@ -29,18 +29,18 @@ const Pricing = () => {
   const navigate = useNavigate();
 
   return (
-    <section id="modelo-custo-zero" className="py-14 sm:py-22 border-b border-border/70">
+    <section id="modelo-custo-zero" className="scroll-mt-20 py-14 sm:py-22 border-b border-border/70">
       <div className="container mx-auto space-y-10">
         <div className="max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             Transparência &amp; Prosperidade Compartilhada
           </p>
           <h2 className="font-display text-2xl font-bold sm:text-4xl">
-            Gratuito para o RH. Gratuito para cada colaboradora.
+            Gratuito para o RH. Gratuito para cada colaborador(a).
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Inspirado nos maiores hubs financeiros dos EUA: você nunca recebe fatura. Somos remunerados apenas pelas
-            instituições parceiras quando alguém escolhe uma condição melhor que a do mercado.
+            Inspirado nos maiores hubs financeiros dos EUA: sua empresa nunca recebe fatura. Somos remunerados apenas
+            pelas instituições parceiras quando alguém escolhe uma condição melhor que a do mercado.
           </p>
         </div>
 
@@ -59,11 +59,11 @@ const Pricing = () => {
 
               <ul className="space-y-3 pt-3 border-t border-white/15 text-sm text-emerald-50">
                 {[
-                  "Diagnóstico de tranquilidade financeira ilimitado",
-                  "Organizador salarial 50/30/20 fácil de usar no celular",
-                  "Pílulas leves de 5 min sobre autonomia e reserva",
+                  "Diagnóstico completo de saúde financeira e estresse",
+                  "Organizador salarial 50/30/20 e simulador de previdência",
+                  "Importação rápida de equipe via lista em Excel/CSV ou link",
                   "Sessão individual 1:1 confidencial inclusa",
-                  "Relatório de conformidade NR-1 / Saúde Mental em PDF",
+                  "Dossiê auditável de conformidade NR-1 / Saúde Mental em PDF",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
@@ -91,7 +91,7 @@ const Pricing = () => {
                 Soluções sugeridas só quando fazem bem para o bolso
               </h3>
               <p className="text-sm text-muted-foreground">
-                Zero insistência bancária. Apenas recomendações alinhadas ao momento real de cada pessoa.
+                Zero insistência bancária. Apenas recomendações alinhadas ao diagnóstico real de cada colaborador(a).
               </p>
             </div>
 
@@ -109,7 +109,7 @@ const Pricing = () => {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-secondary/70 p-4">
               <span className="text-xs sm:text-sm font-medium text-secondary-foreground">
-                Veja na prática como as recomendações funcionam no celular:
+                Explore o simulador financeiro, previdenciário e o painel NR-1 do RH:
               </span>
               <Button
                 id="pricing-btn-see-demo"
@@ -118,7 +118,7 @@ const Pricing = () => {
                 className="rounded-full bg-card px-5 font-semibold shrink-0"
                 onClick={() => navigate("/demo")}
               >
-                Abrir Demo
+                Abrir Demo Completa
               </Button>
             </div>
           </div>

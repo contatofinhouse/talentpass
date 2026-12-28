@@ -32,7 +32,7 @@ const CTA = () => {
               className="w-full sm:w-auto h-12 rounded-full px-7 border-white/30 bg-transparent text-white hover:bg-white/10 font-semibold"
               onClick={() => navigate("/cadastro-colaborador")}
             >
-              Sou colaboradora • Criar acesso
+              Sou colaborador(a) • Criar acesso
             </Button>
           </div>
         </div>

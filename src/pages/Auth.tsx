@@ -130,7 +130,7 @@ const Auth = () => {
                 onClick={() => navigate("/cadastro-colaborador")}
                 className="font-semibold text-primary hover:underline"
               >
-                Sou colaboradora (1º acesso)
+                Sou colaborador(a) (1º acesso)
               </button>
               <span className="text-muted-foreground">•</span>
               <button

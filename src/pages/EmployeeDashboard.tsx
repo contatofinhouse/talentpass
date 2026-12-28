@@ -8,8 +8,11 @@ import {
   ArrowUpRight,
   HeartHandshake,
   Loader2,
+  Shield,
+  Wallet,
 } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import PrevidenciaPlanner from "@/components/PrevidenciaPlanner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,30 +42,40 @@ import {
 import { FINANCIAL_WELLNESS_PILLS } from "@/data/financialPills";
 import { Course } from "@/data/courses";
 
+export type EmployeeSectionTab = "plan" | "previdencia" | "offers" | "guides";
+
 interface EmployeeDashboardProps {
   demoMode?: boolean;
+  initialSection?: EmployeeSectionTab;
+  hideInternalTabs?: boolean;
   onLeadGenerated?: () => void;
 }
 
 const PEACE_LEVELS = [
-  { level: 1, short: "Plena", desc: "Contas em paz e sono tranquilo" },
-  { level: 2, short: "Estável", desc: "Leve atenção no fim do mês" },
-  { level: 3, short: "Atenta", desc: "Algumas contas apertando" },
-  { level: 4, short: "Ansiosa", desc: "Preocupação frequente com juros" },
-  { level: 5, short: "No limite", desc: "Afetando meu sono e bem-estar" },
+  { level: 1, short: "Em paz", desc: "Contas em dia e sono tranquilo" },
+  { level: 2, short: "Estável", desc: "Leve atenção no fechamento do mês" },
+  { level: 3, short: "Alerta", desc: "Algumas contas apertando o orçamento" },
+  { level: 4, short: "Pressão", desc: "Preocupação frequente com juros e prazos" },
+  { level: 5, short: "Crítico", desc: "Estresse financeiro afetando sono e foco" },
 ];
 
 const formatBRL = (value: number) =>
   `R$ ${Math.round(value).toLocaleString("pt-BR")}`;
 
-const EmployeeDashboard = ({ demoMode = false, onLeadGenerated }: EmployeeDashboardProps) => {
+const EmployeeDashboard = ({
+  demoMode = false,
+  initialSection = "plan",
+  hideInternalTabs = false,
+  onLeadGenerated,
+}: EmployeeDashboardProps) => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const { profile, loading: profileLoading } = useProfile();
   const { toast } = useToast();
 
-  const [activeSection, setActiveSection] = useState<"plan" | "offers" | "guides">("plan");
+  const [activeSection, setActiveSection] = useState<EmployeeSectionTab>(initialSection);
   const [checkup, setCheckup] = useState<FinancialCheckupState>(DEFAULT_CHECKUP);
+  const [currentReserveSaved, setCurrentReserveSaved] = useState<number>(4500);
   const [savingCheckup, setSavingCheckup] = useState(false);
   const [selectedOffer, setSelectedOffer] = useState<FinancialProductOffer | null>(null);
   const [leadAmount, setLeadAmount] = useState<number>(12000);
@@ -74,14 +87,18 @@ const EmployeeDashboard = ({ demoMode = false, onLeadGenerated }: EmployeeDashbo
     "fin-2": true,
   });
 
+  useEffect(() => {
+    setActiveSection(initialSection);
+  }, [initialSection]);
+
   const displayUserName = demoMode
-    ? "Mariana Costa"
-    : profile?.name || user?.user_metadata?.name || user?.email?.split("@")[0] || "Você";
+    ? "Alex Costa"
+    : profile?.name || user?.user_metadata?.name || user?.email?.split("@")[0] || "Colaborador(a)";
 
   const firstName = displayUserName.split(" ")[0];
 
   const displayCompany = demoMode
-    ? "Acme Brasil"
+    ? "Acme Tecnologia SP"
     : profile?.company_name || user?.user_metadata?.company_name || "Empresa Parceira";
 
   useEffect(() => {
@@ -105,33 +122,48 @@ const EmployeeDashboard = ({ demoMode = false, onLeadGenerated }: EmployeeDashbo
     });
   }, [diagnostic.priorityCategories]);
 
+  // Cálculos aprofundados: Reserva de Emergência (meta = 6 meses de gastos essenciais = 6 * 50% da renda)
+  const monthlyEssentials = Math.round(checkup.monthlyIncome * 0.5);
+  const monthlySavingsCapacity = Math.max(100, Math.round(checkup.monthlyIncome * 0.2));
+  const targetEmergencyFund = monthlyEssentials * 6;
+  const reserveProgressPct = Math.min(100, Math.round((currentReserveSaved / Math.max(1, targetEmergencyFund)) * 100));
+  const monthsCovered = (currentReserveSaved / Math.max(1, monthlyEssentials)).toFixed(1).replace(".", ",");
+  const monthsToCompleteReserve = Math.max(
+    0,
+    Math.ceil((targetEmergencyFund - currentReserveSaved) / monthlySavingsCapacity)
+  );
+
+  // Simulador de alívio de dívidas
   const debtAmount = Math.max(2000, checkup.expensiveDebtAmount || 10000);
   const oldInstallment = calculateMonthlyInstallment(0.095, 24, debtAmount);
   const consignadoInstallment = calculateMonthlyInstallment(0.0165, 24, debtAmount);
   const monthlyRelief = Math.max(0, oldInstallment - consignadoInstallment);
   const totalSavedOnDebt = monthlyRelief * 24;
+  const debtCommitmentPct = Math.min(100, Math.round((oldInstallment / Math.max(1, checkup.monthlyIncome)) * 100));
+  const newCommitmentPct = Math.min(100, Math.round((consignadoInstallment / Math.max(1, checkup.monthlyIncome)) * 100));
 
   const handleSaveCheckup = async () => {
     setSavingCheckup(true);
     await saveFinancialCheckup(checkup, demoMode ? undefined : user?.id);
     setSavingCheckup(false);
     toast({
-      title: "Plano salvo com carinho",
-      description: "Suas prioridades foram atualizadas em sigilo total.",
+      title: "Diagnóstico atualizado",
+      description: "Suas projeções e recomendações foram salvas em sigilo total.",
     });
   };
 
-  const openOfferModal = (offer: FinancialProductOffer) => {
+  const openOfferModal = (offer: FinancialProductOffer, customAmount?: number, customNote?: string) => {
     setSelectedOffer(offer);
     const defaultVal =
-      offer.category === "consignado"
+      customAmount ??
+      (offer.category === "consignado"
         ? debtAmount
         : offer.category === "investimentos"
         ? Math.round(checkup.monthlyIncome * 3)
-        : offer.defaultAmount;
+        : offer.defaultAmount);
     setLeadAmount(defaultVal);
     setLeadPhone(profile?.phone || "");
-    setLeadNotes("");
+    setLeadNotes(customNote || "");
   };
 
   const handleConfirmLead = async () => {
@@ -141,7 +173,7 @@ const EmployeeDashboard = ({ demoMode = false, onLeadGenerated }: EmployeeDashbo
     const { whatsappUrl } = await submitProductLead({
       userId: demoMode ? undefined : user?.id,
       userName: displayUserName,
-      userEmail: demoMode ? "mariana@empresa.com.br" : profile?.email || user?.email || "",
+      userEmail: demoMode ? "alex@empresa.com.br" : profile?.email || user?.email || "",
       userPhone: leadPhone,
       companyName: displayCompany,
       offer: selectedOffer,
@@ -155,8 +187,8 @@ const EmployeeDashboard = ({ demoMode = false, onLeadGenerated }: EmployeeDashbo
     onLeadGenerated?.();
 
     toast({
-      title: "Tudo pronto!",
-      description: "Abrindo atendimento acolhedor da especialista TalentPass.",
+      title: "Solicitação registrada!",
+      description: "Abrindo atendimento confidencial com especialista TalentPass.",
     });
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
@@ -178,9 +210,9 @@ const EmployeeDashboard = ({ demoMode = false, onLeadGenerated }: EmployeeDashbo
   const currentPeace = PEACE_LEVELS.find((p) => p.level === checkup.stressLevel) || PEACE_LEVELS[2];
 
   return (
-    <div className={demoMode ? "space-y-5" : "min-h-screen bg-background pb-16"}>
+    <div className={demoMode ? "space-y-5 w-full max-w-full overflow-x-hidden" : "min-h-screen bg-background pb-16 overflow-x-hidden"}>
       {!demoMode && (
-        <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
+        <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur-md">
           <div className="container mx-auto flex h-15 py-3 items-center justify-between">
             <BrandLogo size="sm" />
 
@@ -193,451 +225,509 @@ const EmployeeDashboard = ({ demoMode = false, onLeadGenerated }: EmployeeDashbo
       )}
 
       <div className={demoMode ? "space-y-5" : "container mx-auto pt-5 space-y-6"}>
-        {/* Card Principal Verde Fortuna: Saudação + Índice de Tranquilidade */}
-        <div className="rounded-3xl bg-fortune-velvet p-5 sm:p-7 shadow-lg space-y-5">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-[11px] font-medium text-emerald-100">
-                <Lock className="h-3 w-3 text-emerald-300" />
-                Espaço 100% privado • Benefício {displayCompany}
-              </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                Olá, {firstName}. Vamos cuidar da sua prosperidade?
-              </h1>
-            </div>
-
-            <div className="flex items-center justify-between sm:justify-end gap-4 rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-emerald-100">Seu Índice Atual</div>
-                <div className="text-xs text-emerald-200/90">Saúde &amp; Paz Financeira</div>
-              </div>
-              <div className="font-mono-num text-3xl sm:text-4xl font-bold text-white">
-                {score}
-                <span className="text-sm font-normal text-emerald-200">/100</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/15">
-            <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed max-w-2xl">
-              {diagnostic.headline}
-            </p>
-            <Button
-              id="emp-btn-book-1on1"
-              size="sm"
-              className="rounded-full h-10 px-5 bg-white text-primary hover:bg-emerald-50 font-semibold shrink-0 w-full sm:w-auto"
-              onClick={() => openOfferModal(FINANCIAL_OFFERS[4])}
-            >
-              <HeartHandshake className="mr-1.5 h-4 w-4" />
-              Consultoria 1:1 Gratuita
-            </Button>
-          </div>
-        </div>
-
-        {/* Navegação Segmentada Mobile-First (Lean: sem rolagem infinita) */}
-        <div className="grid grid-cols-3 gap-1.5 rounded-full border bg-card p-1.5 shadow-sm max-w-lg">
-          <button
-            type="button"
-            id="emp-seg-plan"
-            onClick={() => setActiveSection("plan")}
-            className={`rounded-full py-2.5 px-2 text-xs sm:text-sm font-semibold transition-all ${
-              activeSection === "plan"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Meu Plano
-          </button>
-          <button
-            type="button"
-            id="emp-seg-offers"
-            onClick={() => setActiveSection("offers")}
-            className={`rounded-full py-2.5 px-2 text-xs sm:text-sm font-semibold transition-all ${
-              activeSection === "offers"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Soluções ({orderedOffers.length})
-          </button>
-          <button
-            type="button"
-            id="emp-seg-guides"
-            onClick={() => setActiveSection("guides")}
-            className={`rounded-full py-2.5 px-2 text-xs sm:text-sm font-semibold transition-all ${
-              activeSection === "guides"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Guias 5 min
-          </button>
-        </div>
-
-        {/* SEÇÃO 1: MEU PLANO (RAIO-X + 50/30/20 + SIMULADOR DE ALÍVIO) */}
-        {activeSection === "plan" && (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Momento & Termômetro Tátil de Paz Mental */}
-            <div className="lg:col-span-5 rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-5">
-              <div className="space-y-1">
-                <h2 className="font-display text-xl font-semibold">Seu Momento Hoje</h2>
-                <p className="text-xs text-muted-foreground">
-                  Toque nas opções abaixo para personalizar seu plano
-                </p>
-              </div>
-
-              {/* Botões táteis de nível de paz/estresse */}
-              <div className="space-y-2">
-                <div className="text-xs font-semibold text-foreground">
-                  Como você se sente em relação às contas?
+        {/* Quando exibindo apenas Previdência direto via aba superior da Demo, renderiza o módulo dedicado sem duplicar o hero */}
+        {hideInternalTabs && activeSection === "previdencia" ? (
+          <PrevidenciaPlanner
+            initialMonthlyIncome={checkup.monthlyIncome}
+            onRequestProposal={(offer, amount, note) => openOfferModal(offer, amount, note)}
+          />
+        ) : (
+          <>
+            {/* Card Principal Verde Fortuna: Saudação + Índice de Saúde Financeira */}
+            <div className="rounded-3xl bg-fortune-velvet p-5 sm:p-7 shadow-lg space-y-5">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1.5 min-w-0">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-[11px] font-medium text-emerald-100">
+                    <Lock className="h-3 w-3 shrink-0 text-emerald-300" />
+                    <span className="truncate">100% sigiloso (LGPD) • {displayCompany}</span>
+                  </div>
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                    Olá, {firstName}. Seu painel de saúde financeira e futuro.
+                  </h1>
                 </div>
-                <div className="grid grid-cols-5 gap-1.5">
-                  {PEACE_LEVELS.map((p) => {
-                    const active = checkup.stressLevel === p.level;
-                    return (
+
+                <div className="flex items-center justify-between sm:justify-end gap-4 rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm shrink-0">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-emerald-100">Score Financeiro</div>
+                    <div className="text-xs text-emerald-200/90">Equilíbrio &amp; Reserva</div>
+                  </div>
+                  <div className="font-mono-num text-3xl sm:text-4xl font-bold text-white">
+                    {score}
+                    <span className="text-sm font-normal text-emerald-200">/100</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/15">
+                <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed max-w-2xl">
+                  {diagnostic.headline}
+                </p>
+                <Button
+                  id="emp-btn-book-1on1"
+                  size="sm"
+                  className="rounded-full h-10 px-5 bg-white text-primary hover:bg-emerald-50 font-semibold shrink-0 w-full sm:w-auto"
+                  onClick={() => openOfferModal(FINANCIAL_OFFERS[4])}
+                >
+                  <HeartHandshake className="mr-1.5 h-4 w-4" />
+                  Consultor(a) 1:1 Grátis
+                </Button>
+              </div>
+            </div>
+
+            {/* Navegação Interna 100% Responsiva (2x2 no mobile, 4 colunas no desktop) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-2xl sm:rounded-full border bg-card p-1.5 shadow-sm max-w-2xl">
+              {[
+                { id: "plan" as const, label: "Orçamento & Dívidas" },
+                { id: "previdencia" as const, label: "Previdência & IR" },
+                { id: "offers" as const, label: `Soluções (${orderedOffers.length})` },
+                { id: "guides" as const, label: "Guias 5 min" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  id={`emp-seg-${tab.id}`}
+                  onClick={() => setActiveSection(tab.id)}
+                  className={`rounded-xl sm:rounded-full py-2.5 px-2 text-xs font-semibold transition-all truncate ${
+                    activeSection === tab.id
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* SEÇÃO 1: ORÇAMENTO, RESERVA DE EMERGÊNCIA & DÍVIDAS */}
+            {activeSection === "plan" && (
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                {/* Coluna Esquerda: Diagnóstico & Termômetro */}
+                <div className="lg:col-span-5 rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-5">
+                  <div className="space-y-1">
+                    <h2 className="font-display text-xl font-semibold">Raio-X Individual</h2>
+                    <p className="text-xs text-muted-foreground">
+                      Personalize seu momento para calibrar metas, reserva e soluções
+                    </p>
+                  </div>
+
+                  {/* Termômetro Neutro de Tranquilidade Financeira */}
+                  <div className="space-y-2">
+                    <div className="text-xs font-semibold text-foreground">
+                      Nível atual de tranquilidade financeira:
+                    </div>
+                    <div className="grid grid-cols-5 gap-1">
+                      {PEACE_LEVELS.map((p) => {
+                        const active = checkup.stressLevel === p.level;
+                        return (
+                          <button
+                            key={p.level}
+                            type="button"
+                            onClick={() => setCheckup((prev) => ({ ...prev, stressLevel: p.level }))}
+                            className={`rounded-xl py-2 px-1 text-center text-[11px] font-semibold border transition-all truncate ${
+                              active
+                                ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                                : "bg-background text-muted-foreground hover:bg-secondary/60"
+                            }`}
+                          >
+                            {p.short}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="text-xs text-primary font-medium">{currentPeace.desc}</p>
+                  </div>
+
+                  {/* Checklist Financeiro */}
+                  <div className="space-y-2">
+                    {[
+                      {
+                        id: "chk-debt",
+                        label: "Possuo parcelas ou juros altos no cartão / crédito pessoal",
+                        checked: checkup.hasExpensiveDebt,
+                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasExpensiveDebt: val })),
+                      },
+                      {
+                        id: "chk-reserve",
+                        label: "Já possuo reserva de emergência acima de 3 meses",
+                        checked: checkup.hasEmergencyFund,
+                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasEmergencyFund: val })),
+                      },
+                      {
+                        id: "chk-home",
+                        label: "Planejo financiar imóvel ou reduzir prestação atual",
+                        checked: checkup.wantsRealEstate,
+                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, wantsRealEstate: val })),
+                      },
+                      {
+                        id: "chk-dependents",
+                        label: "Tenho filhos ou dependentes sem seguro de vida/renda",
+                        checked: checkup.hasDependentsUninsured,
+                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasDependentsUninsured: val })),
+                      },
+                      {
+                        id: "chk-invest",
+                        label: "Já invisto mensalmente para previdência / longo prazo",
+                        checked: checkup.investsMonthly,
+                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, investsMonthly: val })),
+                      },
+                    ].map((item) => (
                       <button
-                        key={p.level}
+                        key={item.id}
+                        id={item.id}
                         type="button"
-                        onClick={() => setCheckup((prev) => ({ ...prev, stressLevel: p.level }))}
-                        className={`rounded-2xl py-2.5 px-1 text-center text-[11px] font-semibold border transition-all ${
-                          active
-                            ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                            : "bg-background text-muted-foreground hover:bg-secondary/60"
+                        onClick={() => item.toggle(!item.checked)}
+                        className={`w-full flex items-center justify-between gap-3 rounded-2xl border p-3 text-left text-xs sm:text-sm transition-all ${
+                          item.checked
+                            ? "border-primary/40 bg-secondary/70 font-medium text-foreground"
+                            : "bg-background text-muted-foreground hover:bg-secondary/30"
                         }`}
                       >
-                        {p.short}
-                      </button>
-                    );
-                  })}
-                </div>
-                <p className="text-xs text-primary font-medium">{currentPeace.desc}</p>
-              </div>
-
-              {/* Opções Lean */}
-              <div className="space-y-2">
-                {[
-                  {
-                    id: "chk-debt",
-                    label: "Tenho parcelas ou juros altos no cartão / empréstimo",
-                    checked: checkup.hasExpensiveDebt,
-                    toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasExpensiveDebt: val })),
-                  },
-                  {
-                    id: "chk-reserve",
-                    label: "Já possuo uma reserva de tranquilidade (≥ 3 meses)",
-                    checked: checkup.hasEmergencyFund,
-                    toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasEmergencyFund: val })),
-                  },
-                  {
-                    id: "chk-home",
-                    label: "Sonho comprar imóvel ou reduzir prestação atual",
-                    checked: checkup.wantsRealEstate,
-                    toggle: (val: boolean) => setCheckup((p) => ({ ...p, wantsRealEstate: val })),
-                  },
-                  {
-                    id: "chk-dependents",
-                    label: "Tenho filhos ou família que dependem da minha renda",
-                    checked: checkup.hasDependentsUninsured,
-                    toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasDependentsUninsured: val })),
-                  },
-                  {
-                    id: "chk-invest",
-                    label: "Consigo guardar e investir um valor todo mês",
-                    checked: checkup.investsMonthly,
-                    toggle: (val: boolean) => setCheckup((p) => ({ ...p, investsMonthly: val })),
-                  },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    id={item.id}
-                    type="button"
-                    onClick={() => item.toggle(!item.checked)}
-                    className={`w-full flex items-center justify-between gap-3 rounded-2xl border p-3.5 text-left text-xs sm:text-sm transition-all ${
-                      item.checked
-                        ? "border-primary/40 bg-secondary/70 font-medium text-foreground"
-                        : "bg-background text-muted-foreground hover:bg-secondary/30"
-                    }`}
-                  >
-                    <span className="leading-snug">{item.label}</span>
-                    <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                        item.checked
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-muted-foreground/30 bg-card"
-                      }`}
-                    >
-                      {item.checked && <Check className="h-3 w-3" />}
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                <Button
-                  id="emp-btn-save-checkup"
-                  variant="outline"
-                  className="rounded-full h-11 text-xs font-semibold flex-1"
-                  onClick={handleSaveCheckup}
-                  disabled={savingCheckup}
-                >
-                  {savingCheckup ? "Salvando..." : "Salvar meu momento"}
-                </Button>
-                <Button
-                  className="rounded-full h-11 text-xs font-semibold flex-1"
-                  onClick={() => setActiveSection("offers")}
-                >
-                  Ver recomendações
-                  <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Coluna Direita: Salário 50/30/20 + Alívio de Juros */}
-            <div className="lg:col-span-7 space-y-5">
-              {/* Organizador 50/30/20 */}
-              <div className="rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <h2 className="font-display text-xl font-semibold">Equilíbrio do Seu Salário</h2>
-                    <p className="text-xs text-muted-foreground">Regra 50 / 30 / 20 para viver bem hoje sem descuidar do amanhã</p>
-                  </div>
-                  <div className="font-mono-num text-2xl font-bold text-primary">
-                    {formatBRL(checkup.monthlyIncome)}
-                  </div>
-                </div>
-
-                <input
-                  id="emp-income-slider"
-                  type="range"
-                  min={1800}
-                  max={30000}
-                  step={200}
-                  value={checkup.monthlyIncome}
-                  onChange={(e) => setCheckup((p) => ({ ...p, monthlyIncome: Number(e.target.value) }))}
-                  className="w-full cursor-pointer"
-                />
-
-                {/* Barra visual elegante */}
-                <div className="flex h-2.5 w-full overflow-hidden rounded-full">
-                  <div className="w-1/2 bg-primary" />
-                  <div className="w-[30%] bg-accent" />
-                  <div className="w-[20%] bg-emerald-300" />
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div className="rounded-2xl bg-background border p-3.5">
-                    <div className="text-xs text-muted-foreground">50% Essenciais</div>
-                    <div className="font-mono-num mt-1 text-lg font-bold">
-                      {formatBRL(checkup.monthlyIncome * 0.5)}
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">Casa, mercado e saúde</div>
-                  </div>
-
-                  <div className="rounded-2xl bg-background border p-3.5">
-                    <div className="text-xs text-muted-foreground">30% Bem-Estar</div>
-                    <div className="font-mono-num mt-1 text-lg font-bold">
-                      {formatBRL(checkup.monthlyIncome * 0.3)}
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">Lazer e autocuidado</div>
-                  </div>
-
-                  <div className="rounded-2xl bg-secondary/70 border border-primary/15 p-3.5">
-                    <div className="text-xs font-medium text-primary">20% Sua Liberdade</div>
-                    <div className="font-mono-num mt-1 text-lg font-bold text-primary">
-                      {formatBRL(checkup.monthlyIncome * 0.2)}
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">Reserva e futuro</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Simulador Lean de Alívio de Juros */}
-              <div className="rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                      Simulador de Alívio Mensal
-                    </span>
-                    <h3 className="font-display text-xl font-semibold mt-0.5">
-                      Troque juros altos por fôlego no orçamento
-                    </h3>
-                  </div>
-                  <span className="font-mono-num text-base font-bold text-foreground">
-                    Dívida: {formatBRL(debtAmount)}
-                  </span>
-                </div>
-
-                <input
-                  id="emp-debt-slider"
-                  type="range"
-                  min={2000}
-                  max={60000}
-                  step={1000}
-                  value={debtAmount}
-                  onChange={(e) =>
-                    setCheckup((p) => ({
-                      ...p,
-                      expensiveDebtAmount: Number(e.target.value),
-                      hasExpensiveDebt: true,
-                    }))
-                  }
-                  className="w-full cursor-pointer"
-                />
-
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  <div className="rounded-2xl border bg-background p-3.5">
-                    <div className="text-[11px] text-muted-foreground">No cartão (~9,5% a.m.)</div>
-                    <div className="font-mono-num mt-1 text-sm sm:text-base font-bold text-destructive">
-                      24x {formatBRL(oldInstallment)}
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl border bg-background p-3.5">
-                    <div className="text-[11px] text-muted-foreground">Pelo TalentPass (1,65%)</div>
-                    <div className="font-mono-num mt-1 text-sm sm:text-base font-bold text-primary">
-                      24x {formatBRL(consignadoInstallment)}
-                    </div>
-                  </div>
-
-                  <div className="col-span-2 sm:col-span-1 rounded-2xl bg-secondary p-3.5 flex flex-col justify-center">
-                    <div className="text-[11px] font-medium text-secondary-foreground">Economia em 24 meses</div>
-                    <div className="font-mono-num text-base sm:text-lg font-bold text-primary">
-                      {formatBRL(totalSavedOnDebt)}
-                    </div>
-                  </div>
-                </div>
-
-                <Button
-                  id="emp-btn-simulate-debt-swap"
-                  className="w-full sm:w-auto rounded-full h-11 px-6 text-xs sm:text-sm font-semibold"
-                  onClick={() => openOfferModal(FINANCIAL_OFFERS[0])}
-                >
-                  Liberar {formatBRL(monthlyRelief)}/mês no meu orçamento
-                  <ArrowUpRight className="ml-1.5 h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* SEÇÃO 2: VITRINE CONTEXTUAL DE SOLUÇÕES */}
-        {activeSection === "offers" && (
-          <section className="space-y-4">
-            <div className="space-y-1">
-              <h2 className="font-display text-2xl font-bold">
-                Escolhidas para o seu momento
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                Condições negociadas para empresas parceiras, ordenadas pela sua prioridade atual.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {orderedOffers.map((offer, index) => {
-                const isRecommended =
-                  index === 0 ||
-                  (offer.category === "consignado" && checkup.hasExpensiveDebt) ||
-                  (offer.category === "imobiliario" && checkup.wantsRealEstate) ||
-                  (offer.category === "seguros" && checkup.hasDependentsUninsured) ||
-                  (offer.category === "investimentos" && checkup.investsMonthly);
-
-                return (
-                  <div
-                    key={offer.id}
-                    className={`rounded-3xl bg-card p-6 flex flex-col justify-between space-y-5 shadow-sm transition-shadow hover:shadow-md ${
-                      isRecommended ? "border-2 border-primary" : "border"
-                    }`}
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                          {offer.tag}
+                        <span className="leading-snug">{item.label}</span>
+                        <span
+                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                            item.checked
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-muted-foreground/30 bg-card"
+                          }`}
+                        >
+                          {item.checked && <Check className="h-3 w-3" />}
                         </span>
-                        {isRecommended && (
-                          <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-bold text-primary whitespace-nowrap">
-                            Ideal p/ você
-                          </span>
-                        )}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="rounded-2xl bg-secondary/60 p-3.5 space-y-1">
+                    <div className="text-xs font-bold text-foreground">Recomendação Técnica:</div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{diagnostic.actionPlan}</p>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                    <Button
+                      id="emp-btn-save-checkup"
+                      variant="outline"
+                      className="rounded-full h-11 text-xs font-semibold flex-1"
+                      onClick={handleSaveCheckup}
+                      disabled={savingCheckup}
+                    >
+                      {savingCheckup ? "Salvando..." : "Salvar diagnóstico"}
+                    </Button>
+                    <Button
+                      className="rounded-full h-11 text-xs font-semibold flex-1"
+                      onClick={() => setActiveSection("previdencia")}
+                    >
+                      Simular Previdência
+                      <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Coluna Direita: 50/30/20 + Construtor de Reserva + Troca Inteligente de Dívida */}
+                <div className="lg:col-span-7 space-y-5">
+                  {/* Organizador Salarial 50/30/20 */}
+                  <div className="rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
+                          <Wallet className="h-3.5 w-3.5" />
+                          Fluxo de Caixa Mensal
+                        </div>
+                        <h2 className="font-display text-xl font-semibold">Estrutura Salarial 50 / 30 / 20</h2>
+                      </div>
+                      <div className="font-mono-num text-2xl font-bold text-primary">
+                        {formatBRL(checkup.monthlyIncome)}
+                      </div>
+                    </div>
+
+                    <input
+                      id="emp-income-slider"
+                      type="range"
+                      min={1800}
+                      max={35000}
+                      step={200}
+                      value={checkup.monthlyIncome}
+                      onChange={(e) => setCheckup((p) => ({ ...p, monthlyIncome: Number(e.target.value) }))}
+                      className="w-full cursor-pointer"
+                    />
+
+                    <div className="flex h-2.5 w-full overflow-hidden rounded-full">
+                      <div className="w-1/2 bg-primary" />
+                      <div className="w-[30%] bg-accent" />
+                      <div className="w-[20%] bg-emerald-300" />
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      <div className="rounded-2xl bg-background border p-3.5">
+                        <div className="text-xs text-muted-foreground">50% Custo Essencial</div>
+                        <div className="font-mono-num mt-1 text-lg font-bold">{formatBRL(monthlyEssentials)}</div>
+                        <div className="text-[11px] text-muted-foreground">Moradia, contas e alimentação</div>
                       </div>
 
-                      <h3 className="font-display text-xl font-semibold leading-snug">{offer.title}</h3>
-                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                        {offer.description}
-                      </p>
+                      <div className="rounded-2xl bg-background border p-3.5">
+                        <div className="text-xs text-muted-foreground">30% Qualidade de Vida</div>
+                        <div className="font-mono-num mt-1 text-lg font-bold">
+                          {formatBRL(checkup.monthlyIncome * 0.3)}
+                        </div>
+                        <div className="text-[11px] text-muted-foreground">Lazer, família e bem-estar</div>
+                      </div>
 
-                      <div className="rounded-2xl bg-secondary/60 px-3.5 py-2.5 text-xs font-semibold text-secondary-foreground">
-                        {offer.rateHighlight}
+                      <div className="rounded-2xl bg-secondary/70 border border-primary/15 p-3.5">
+                        <div className="text-xs font-medium text-primary">20% Reserva &amp; Previdência</div>
+                        <div className="font-mono-num mt-1 text-lg font-bold text-primary">
+                          {formatBRL(monthlySavingsCapacity)}
+                        </div>
+                        <div className="text-[11px] text-muted-foreground">Quitação, Selic e PGBL/VGBL</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Construtor de Reserva de Emergência (6 meses de custo essencial) */}
+                  <div className="rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
+                          <Shield className="h-3.5 w-3.5" />
+                          Colchão de Segurança (Tesouro Selic / 100% CDI)
+                        </div>
+                        <h3 className="font-display text-lg font-semibold mt-0.5">
+                          Meta de Reserva: {formatBRL(targetEmergencyFund)} (6 meses essenciais)
+                        </h3>
+                      </div>
+                      <span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">
+                        {monthsCovered} meses cobertos
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">Valor já guardado hoje em liquidez diária</span>
+                        <span className="font-mono-num font-bold">{formatBRL(currentReserveSaved)}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={0}
+                        max={Math.max(30000, targetEmergencyFund)}
+                        step={500}
+                        value={currentReserveSaved}
+                        onChange={(e) => setCurrentReserveSaved(Number(e.target.value))}
+                        className="w-full cursor-pointer"
+                      />
+                    </div>
+
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-secondary">
+                      <div
+                        className="h-full bg-primary transition-all duration-300"
+                        style={{ width: `${reserveProgressPct}%` }}
+                      />
+                    </div>
+
+                    <p className="text-xs text-muted-foreground">
+                      {monthsToCompleteReserve === 0
+                        ? "Parabéns! Sua reserva de 6 meses está completa. Direcione seus aportes mensais para Previdência e ganho real."
+                        : `Poupando os 20% recomendados (${formatBRL(monthlySavingsCapacity)}/mês), você atinge 6 meses de segurança total em cerca de ${monthsToCompleteReserve} meses.`}
+                    </p>
+                  </div>
+
+                  {/* Simulador de Alívio de Juros & Comprometimento de Renda */}
+                  <div className="rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                          Reestruturação de Passivos
+                        </span>
+                        <h3 className="font-display text-lg font-semibold mt-0.5">
+                          Troca de Dívida Cara vs. Consignado Corporativo
+                        </h3>
+                      </div>
+                      <span className="font-mono-num text-sm font-bold text-foreground">
+                        Saldo: {formatBRL(debtAmount)}
+                      </span>
+                    </div>
+
+                    <input
+                      id="emp-debt-slider"
+                      type="range"
+                      min={2000}
+                      max={60000}
+                      step={1000}
+                      value={debtAmount}
+                      onChange={(e) =>
+                        setCheckup((p) => ({
+                          ...p,
+                          expensiveDebtAmount: Number(e.target.value),
+                          hasExpensiveDebt: true,
+                        }))
+                      }
+                      className="w-full cursor-pointer"
+                    />
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      <div className="rounded-2xl border bg-background p-3.5">
+                        <div className="text-[11px] text-muted-foreground">Cartão / Pessoal (~9,5% a.m.)</div>
+                        <div className="font-mono-num mt-1 text-sm sm:text-base font-bold text-destructive">
+                          24x {formatBRL(oldInstallment)}
+                        </div>
+                        <div className="text-[11px] text-muted-foreground mt-0.5">
+                          Compromete {debtCommitmentPct}% da renda
+                        </div>
+                      </div>
+
+                      <div className="rounded-2xl border bg-background p-3.5">
+                        <div className="text-[11px] text-muted-foreground">Consignado TalentPass (1,65%)</div>
+                        <div className="font-mono-num mt-1 text-sm sm:text-base font-bold text-primary">
+                          24x {formatBRL(consignadoInstallment)}
+                        </div>
+                        <div className="text-[11px] text-primary font-medium mt-0.5">
+                          Cai para {newCommitmentPct}% da renda
+                        </div>
+                      </div>
+
+                      <div className="rounded-2xl bg-secondary p-3.5 flex flex-col justify-center">
+                        <div className="text-[11px] font-medium text-secondary-foreground">Economia em 24 meses</div>
+                        <div className="font-mono-num text-base sm:text-lg font-bold text-primary">
+                          {formatBRL(totalSavedOnDebt)}
+                        </div>
                       </div>
                     </div>
 
                     <Button
-                      id={`offer-cta-${offer.category}`}
-                      variant={isRecommended ? "default" : "outline"}
-                      className="w-full rounded-full h-11 text-xs sm:text-sm font-semibold"
-                      onClick={() => openOfferModal(offer)}
+                      id="emp-btn-simulate-debt-swap"
+                      className="w-full sm:w-auto rounded-full h-11 px-6 text-xs sm:text-sm font-semibold"
+                      onClick={() => openOfferModal(FINANCIAL_OFFERS[0])}
                     >
-                      {offer.ctaLabel}
+                      Liberar {formatBRL(monthlyRelief)}/mês no meu orçamento
                       <ArrowUpRight className="ml-1.5 h-4 w-4" />
                     </Button>
                   </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
+                </div>
+              </div>
+            )}
 
-        {/* SEÇÃO 3: GUIAS RÁPIDOS DE 5 MIN */}
-        {activeSection === "guides" && (
-          <section className="space-y-4">
-            <div className="space-y-1">
-              <h2 className="font-display text-2xl font-bold">Pílulas de Autonomia Financeira</h2>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                Leituras leves de 5 minutos, sem economês, para decisões seguras.
-              </p>
-            </div>
+            {/* SEÇÃO 2: PREVIDÊNCIA PRIVADA, PGBL/VGBL & APOSENTADORIA */}
+            {activeSection === "previdencia" && (
+              <PrevidenciaPlanner
+                initialMonthlyIncome={checkup.monthlyIncome}
+                onRequestProposal={(offer, amount, note) => openOfferModal(offer, amount, note)}
+              />
+            )}
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {FINANCIAL_WELLNESS_PILLS.map((pill) => {
-                const isDone = Boolean(completedPills[pill.id]);
-                return (
-                  <button
-                    type="button"
-                    key={pill.id}
-                    onClick={() => setSelectedPill(pill)}
-                    className="text-left rounded-3xl border bg-card p-5 shadow-sm hover:border-primary transition-colors flex flex-col justify-between space-y-4"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-primary">{pill.category}</span>
-                        <span className="text-muted-foreground">{pill.duration}</span>
+            {/* SEÇÃO 3: VITRINE CONTEXTUAL DE SOLUÇÕES */}
+            {activeSection === "offers" && (
+              <section className="space-y-4">
+                <div className="space-y-1">
+                  <h2 className="font-display text-2xl font-bold">Soluções Recomendadas pelo Seu Plano</h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    Condições institucionais negociadas para empresas parceiras, ordenadas pela sua prioridade atual.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {orderedOffers.map((offer, index) => {
+                    const isRecommended =
+                      index === 0 ||
+                      (offer.category === "consignado" && checkup.hasExpensiveDebt) ||
+                      (offer.category === "imobiliario" && checkup.wantsRealEstate) ||
+                      (offer.category === "seguros" && checkup.hasDependentsUninsured) ||
+                      (offer.category === "investimentos" && checkup.investsMonthly);
+
+                    return (
+                      <div
+                        key={offer.id}
+                        className={`rounded-3xl bg-card p-6 flex flex-col justify-between space-y-5 shadow-sm transition-shadow hover:shadow-md ${
+                          isRecommended ? "border-2 border-primary" : "border"
+                        }`}
+                      >
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                              {offer.tag}
+                            </span>
+                            {isRecommended && (
+                              <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-bold text-primary whitespace-nowrap">
+                                Prioridade
+                              </span>
+                            )}
+                          </div>
+
+                          <h3 className="font-display text-xl font-semibold leading-snug">{offer.title}</h3>
+                          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                            {offer.description}
+                          </p>
+
+                          <div className="rounded-2xl bg-secondary/60 px-3.5 py-2.5 text-xs font-semibold text-secondary-foreground">
+                            {offer.rateHighlight}
+                          </div>
+                        </div>
+
+                        <Button
+                          id={`offer-cta-${offer.category}`}
+                          variant={isRecommended ? "default" : "outline"}
+                          className="w-full rounded-full h-11 text-xs sm:text-sm font-semibold"
+                          onClick={() => openOfferModal(offer)}
+                        >
+                          {offer.ctaLabel}
+                          <ArrowUpRight className="ml-1.5 h-4 w-4" />
+                        </Button>
                       </div>
-                      <h3 className="font-display text-lg font-semibold leading-snug">{pill.title}</h3>
-                      <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                        {pill.description}
-                      </p>
-                    </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
 
-                    <div className="flex items-center justify-between pt-3 border-t text-xs">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
-                        <BookOpen className="h-3.5 w-3.5" />
-                        Abrir guia
-                      </span>
-                      {isDone && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 font-semibold text-primary">
-                          <Check className="h-3 w-3" />
-                          Lido
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
+            {/* SEÇÃO 4: GUIAS RÁPIDOS DE 5 MIN */}
+            {activeSection === "guides" && (
+              <section className="space-y-4">
+                <div className="space-y-1">
+                  <h2 className="font-display text-2xl font-bold">Pílulas de Educação Financeira</h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    Guias diretos de 5 minutos sobre reserva, crédito inteligente, moradia e previdência.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {FINANCIAL_WELLNESS_PILLS.map((pill) => {
+                    const isDone = Boolean(completedPills[pill.id]);
+                    return (
+                      <button
+                        type="button"
+                        key={pill.id}
+                        onClick={() => setSelectedPill(pill)}
+                        className="text-left rounded-3xl border bg-card p-5 shadow-sm hover:border-primary transition-colors flex flex-col justify-between space-y-4"
+                      >
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-semibold text-primary">{pill.category}</span>
+                            <span className="text-muted-foreground">{pill.duration}</span>
+                          </div>
+                          <h3 className="font-display text-lg font-semibold leading-snug">{pill.title}</h3>
+                          <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                            {pill.description}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center justify-between pt-3 border-t text-xs">
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
+                            <BookOpen className="h-3.5 w-3.5" />
+                            Abrir guia
+                          </span>
+                          {isDone && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 font-semibold text-primary">
+                              <Check className="h-3 w-3" />
+                              Concluído
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+          </>
         )}
       </div>
 
-      {/* Modal Elegante de Solicitação */}
+      {/* Modal de Solicitação Contextual */}
       <Dialog open={Boolean(selectedOffer)} onOpenChange={(open) => !open && setSelectedOffer(null)}>
         <DialogContent className="sm:max-w-md rounded-3xl">
           <DialogHeader>
@@ -687,11 +777,11 @@ const EmployeeDashboard = ({ demoMode = false, onLeadGenerated }: EmployeeDashbo
 
               <div className="space-y-1.5">
                 <Label htmlFor="lead-notes-input" className="text-xs">
-                  Como podemos ajudar você?
+                  Objetivo ou observação
                 </Label>
                 <Input
                   id="lead-notes-input"
-                  placeholder="Ex: Quero simular sem compromisso"
+                  placeholder="Ex: Quero comparar condições sem compromisso"
                   value={leadNotes}
                   onChange={(e) => setLeadNotes(e.target.value)}
                   className="rounded-xl h-11"
@@ -722,7 +812,7 @@ const EmployeeDashboard = ({ demoMode = false, onLeadGenerated }: EmployeeDashbo
           <DialogHeader>
             <DialogTitle className="font-display text-xl">{selectedPill?.title}</DialogTitle>
             <DialogDescription>
-              {selectedPill?.category} • Leitura leve de {selectedPill?.duration}
+              {selectedPill?.category} • Leitura de {selectedPill?.duration}
             </DialogDescription>
           </DialogHeader>
 

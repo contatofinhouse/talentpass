@@ -69,7 +69,7 @@ const EmployeeSelfSignup = () => {
 
     if (data.session) {
       toast({
-        title: "Bem-vinda ao seu espaço!",
+        title: "Bem-vindo(a) ao seu espaço!",
         description: "Seu planejamento financeiro gratuito já está pronto.",
       });
       navigate("/dashboard");

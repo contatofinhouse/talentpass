@@ -4,16 +4,16 @@ const pillars = [
   {
     icon: Heart,
     eyebrow: "Cuidado Genuíno",
-    title: "Menos ansiedade dentro e fora de casa",
+    title: "Menos ansiedade dentro e fora do trabalho",
     description:
-      "As contas são a maior fonte de insônia e sobrecarga mental — especialmente para mulheres que equilibram carreira e família. Dar clareza financeira devolve paz e presença.",
+      "Preocupações financeiras são a maior fonte de insônia e sobrecarga mental para quem equilibra carreira, saúde e família. Clareza financeira devolve foco e tranquilidade.",
   },
   {
     icon: ShieldCheck,
     eyebrow: "Nova NR-1 • Portaria 1.419/24",
     title: "Ação preventiva contra riscos psicossociais",
     description:
-      "A legislação trabalhista exige medidas reais e contínuas para proteger a saúde psicológica no trabalho. O TalentPass entrega prevenção ativa sem burocracia.",
+      "A legislação trabalhista exige medidas reais e contínuas para proteger a saúde psicológica nas organizações. O TalentPass entrega prevenção ativa sem burocracia.",
   },
   {
     icon: FileText,
@@ -26,17 +26,18 @@ const pillars = [
 
 const Benefits = () => {
   return (
-    <section id="nr1-saude-mental" className="py-14 sm:py-22 border-b border-border/70">
+    <section id="nr1-saude-mental" className="scroll-mt-20 py-14 sm:py-22 border-b border-border/70">
       <div className="container mx-auto space-y-10">
         <div className="max-w-2xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             Saúde Psicológica &amp; Conformidade Legal
           </p>
           <h2 className="font-display text-2xl font-bold sm:text-4xl">
-            Saúde mental também é saber que o salário vai dar conta do mês.
+            Saúde mental também é saber que o salário constrói estabilidade e futuro.
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Cumpra as novas exigências da NR-1 oferecendo uma ferramenta elegante, humana e livre de julgamentos.
+            Cumpra as novas exigências da NR-1 oferecendo uma ferramenta elegante, humana e livre de julgamentos para
+            cada colaborador(a).
           </p>
         </div>
 
