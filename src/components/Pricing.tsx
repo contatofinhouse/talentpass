@@ -1,27 +1,27 @@
-import { Check, ArrowRight, Building2, UserCheck, Landmark } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
-const productLines = [
+const solutions = [
   {
-    title: "Crédito Consignado & Troca de Dívida",
-    context: "Para quem sofre com juros de cartão ou cheque especial",
-    detail: "Substituição de dívidas acima de 9% a.m. por linhas corporativas muito mais leves.",
+    tag: "Alívio imediato",
+    title: "Crédito Consignado Inteligente",
+    desc: "Troca juros sufocantes do cartão por parcelas leves que cabem na rotina.",
   },
   {
-    title: "Crédito Imobiliário & Home Equity",
-    context: "Para quem quer comprar imóvel ou reduzir prestação atual",
-    detail: "Comparativo multibancos de financiamento, portabilidade gratuita e garantia de imóvel.",
+    tag: "Sonho da casa própria",
+    title: "Crédito Imobiliário & Portabilidade",
+    desc: "Compara todos os bancos para financiar ou reduzir a prestação atual.",
   },
   {
-    title: "Seguros & Proteção Familiar",
-    context: "Para quem possui filhos ou dependentes descobertos",
-    detail: "Seguro de vida, doenças graves, renda protegida e auto com tarifas coletivas.",
+    tag: "Segurança para a família",
+    title: "Seguros & Proteção de Renda",
+    desc: "Tranquilidade para quem tem filhos e dependentes, com valores corporativos.",
   },
   {
-    title: "Investimentos, Reserva & Consultoria 1:1",
-    context: "Para quem já poupa e quer multiplicar patrimônio",
-    detail: "Reserva Selic, renda fixa institucional, previdência PGBL (dedução IR) e especialista 1:1.",
+    tag: "Autonomia & Futuro",
+    title: "Investimentos & Consultoria 1:1",
+    desc: "Reserva de paz, previdência com restituição de IR e conversa individual com especialista.",
   },
 ];
 
@@ -29,118 +29,96 @@ const Pricing = () => {
   const navigate = useNavigate();
 
   return (
-    <section id="modelo-custo-zero" className="py-16 sm:py-24 border-b">
-      <div className="container mx-auto px-4 space-y-12">
-        <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-accent">
-            Transparência Total • Alinhamento de Interesses
+    <section id="modelo-custo-zero" className="py-14 sm:py-22 border-b border-border/70">
+      <div className="container mx-auto space-y-10">
+        <div className="max-w-2xl space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            Transparência &amp; Prosperidade Compartilhada
           </p>
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
-            Por que o TalentPass custa R$ 0 para a empresa e R$ 0 para o colaborador?
+          <h2 className="font-display text-2xl font-bold sm:text-4xl">
+            Gratuito para o RH. Gratuito para cada colaboradora.
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Eliminamos a mensalidade SaaS para que qualquer RH consiga aprovar o benefício hoje, sem disputa de
-            orçamento. Nossa receita vem exclusivamente das instituições financeiras parceiras quando o colaborador
-            escolhe voluntariamente uma oferta mais vantajosa.
+            Inspirado nos maiores hubs financeiros dos EUA: você nunca recebe fatura. Somos remunerados apenas pelas
+            instituições parceiras quando alguém escolhe uma condição melhor que a do mercado.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
-          {/* Card Plano Corporativo R$ 0 */}
-          <div className="lg:col-span-5 rounded-2xl border-2 border-primary bg-card p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm">
+          {/* Card Verde Fortuna R$ 0 */}
+          <div className="lg:col-span-5 rounded-3xl bg-fortune-velvet p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-lg">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary">
-                  <Building2 className="h-4 w-4" />
-                  Parceria Corporativa RH
-                </span>
-                <span className="rounded-md bg-accent/15 px-2.5 py-1 text-xs font-bold text-accent">
-                  Isento de Mensalidade
-                </span>
+              <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-100">
+                Parceria RH • Sem limite de pessoas
+              </span>
+
+              <div className="flex items-baseline gap-2 text-white">
+                <span className="font-display text-5xl font-bold">R$ 0</span>
+                <span className="text-sm text-emerald-100/90">/mês para sempre</span>
               </div>
 
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono-num text-4xl font-extrabold">R$ 0</span>
-                <span className="text-sm text-muted-foreground">/mês • colaboradores ilimitados</span>
-              </div>
-
-              <p className="text-sm text-muted-foreground">
-                Tudo o que seu RH precisa para apoiar o bem-estar financeiro da equipe e documentar ações preventivas na
-                NR-1.
-              </p>
-
-              <ul className="space-y-2.5 pt-2 border-t text-sm">
+              <ul className="space-y-3 pt-3 border-t border-white/15 text-sm text-emerald-50">
                 {[
-                  "Raio-X de Saúde Financeira e Nível de Estresse ilimitado",
-                  "Organizador salarial 50/30/20 e simuladores práticos",
-                  "Pílulas educativas de 5 min sobre dívidas, reserva e patrimônio",
-                  "1ª Sessão 1:1 confidencial com consultor financeiro inclusa",
-                  "Importação rápida de elegíveis por CSV ou link da empresa",
-                  "Relatório agregado LGPD de conformidade NR-1 / Lei 14.831",
-                ].map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                    <span>{feat}</span>
+                  "Diagnóstico de tranquilidade financeira ilimitado",
+                  "Organizador salarial 50/30/20 fácil de usar no celular",
+                  "Pílulas leves de 5 min sobre autonomia e reserva",
+                  "Sessão individual 1:1 confidencial inclusa",
+                  "Relatório de conformidade NR-1 / Saúde Mental em PDF",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="space-y-2.5 pt-2">
-              <Button
-                id="pricing-btn-activate-free"
-                size="lg"
-                className="w-full font-semibold"
-                onClick={() => navigate("/signup")}
-              >
-                Liberar benefício gratuito na empresa
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                Sem cartão de crédito • Sem contrato de fidelidade
-              </p>
-            </div>
+            <Button
+              id="pricing-btn-activate-free"
+              size="lg"
+              className="w-full h-12 rounded-full bg-white text-primary hover:bg-emerald-50 font-semibold"
+              onClick={() => navigate("/signup")}
+            >
+              Ativar gratuitamente na empresa
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
           </div>
 
-          {/* Como o Ecossistema se Sustenta */}
-          <div className="lg:col-span-7 rounded-2xl border bg-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                <Landmark className="h-4 w-4 text-primary" />
-                Motor de Sustentabilidade (Embedded Finance)
-              </div>
-              <h3 className="text-xl font-bold">
-                Ofertas recomendadas apenas quando melhoram a vida financeira do colaborador
+          {/* Vitrine Lean de Como o App Gera Valor */}
+          <div className="lg:col-span-7 rounded-3xl border bg-card p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm">
+            <div className="space-y-1.5">
+              <h3 className="font-display text-xl sm:text-2xl font-semibold">
+                Soluções sugeridas só quando fazem bem para o bolso
               </h3>
               <p className="text-sm text-muted-foreground">
-                Nada de spam bancário: o algoritmo de planejamento só destaca produtos coerentes com o diagnóstico atual
-                de cada pessoa.
+                Zero insistência bancária. Apenas recomendações alinhadas ao momento real de cada pessoa.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              {productLines.map((line) => (
-                <div key={line.title} className="rounded-xl border bg-background p-4 space-y-1.5">
-                  <div className="text-xs font-semibold text-primary">{line.context}</div>
-                  <div className="text-sm font-bold">{line.title}</div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{line.detail}</p>
+              {solutions.map((item) => (
+                <div key={item.title} className="rounded-2xl border bg-background p-4 space-y-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                    {item.tag}
+                  </span>
+                  <h4 className="font-sans text-sm font-bold text-foreground">{item.title}</h4>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-secondary/60 p-4 text-xs">
-              <div className="flex items-center gap-2 font-medium">
-                <UserCheck className="h-4 w-4 text-accent shrink-0" />
-                <span>Quer ver exatamente como as recomendações aparecem para o seu time?</span>
-              </div>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-secondary/70 p-4">
+              <span className="text-xs sm:text-sm font-medium text-secondary-foreground">
+                Veja na prática como as recomendações funcionam no celular:
+              </span>
               <Button
                 id="pricing-btn-see-demo"
                 variant="outline"
                 size="sm"
-                className="bg-card text-xs font-semibold"
+                className="rounded-full bg-card px-5 font-semibold shrink-0"
                 onClick={() => navigate("/demo")}
               >
-                Abrir simulador do colaborador
+                Abrir Demo
               </Button>
             </div>
           </div>

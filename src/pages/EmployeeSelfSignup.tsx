@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { ShieldCheck, Lock, Loader2 } from "lucide-react";
+import { Sparkles, Lock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase";
 
@@ -28,8 +27,8 @@ const EmployeeSelfSignup = () => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || form.password.length < 6) {
       toast({
-        title: "Verifique os dados",
-        description: "Preencha nome, e-mail e uma senha de no mínimo 6 caracteres.",
+        title: "Verifique os campos",
+        description: "Preencha seu nome, e-mail e uma senha de ao menos 6 caracteres.",
         variant: "destructive",
       });
       return;
@@ -60,129 +59,144 @@ const EmployeeSelfSignup = () => {
       toast({
         title: "Não foi possível criar o acesso",
         description: error.message.includes("already registered")
-          ? "Este e-mail já possui conta. Faça login para acessar seu plano."
+          ? "Este e-mail já possui conta. Entre com sua senha."
           : error.message,
         variant: "destructive",
       });
       return;
     }
 
-    // Se o Supabase já retornar sessão ativa, direciona direto ao app do colaborador
     if (data.session) {
       toast({
-        title: "Benefício ativado!",
-        description: "Bem-vindo ao seu Planejamento Financeiro confidencial.",
+        title: "Bem-vinda ao seu espaço!",
+        description: "Seu planejamento financeiro gratuito já está pronto.",
       });
       navigate("/dashboard");
     } else {
       toast({
-        title: "Quase lá! Confirme seu e-mail",
-        description: "Enviamos um link de confirmação para liberar seu acesso seguro.",
+        title: "Confirme seu e-mail",
+        description: "Enviamos um link rápido para ativar seu acesso seguro.",
       });
       navigate("/login");
     }
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center py-12 px-4">
-      <Card className="w-full max-w-md shadow-sm">
-        <CardHeader className="space-y-2">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <ShieldCheck className="h-4 w-4" />
+    <div className="min-h-screen bg-background flex items-center justify-center py-10 px-4">
+      <div className="w-full max-w-md rounded-3xl border bg-card p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="space-y-2">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2 text-left"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <Sparkles className="h-4 w-4" />
             </div>
-            <span className="text-sm font-bold text-primary">TalentPass • Acesso do Colaborador</span>
+            <span className="font-display text-lg font-bold">talentpass</span>
+          </button>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold pt-1">
+            Ativar Meu Plano de Prosperidade
+          </h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Seu espaço gratuito e confidencial para organizar suas finanças com leveza.
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="emp-signup-name" className="text-xs font-semibold">
+              Seu nome
+            </Label>
+            <Input
+              id="emp-signup-name"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              placeholder="Ex: Mariana Costa"
+              className="rounded-xl h-11"
+              required
+            />
           </div>
-          <CardTitle className="text-2xl">Ativar Meu Benefício Gratuito</CardTitle>
-          <CardDescription>
-            Crie seu acesso individual para realizar seu Raio-X Financeiro com 100% de sigilo (LGPD).
-          </CardDescription>
-        </CardHeader>
 
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="emp-signup-name">Seu nome completo</Label>
-              <Input
-                id="emp-signup-name"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Ex: Mariana Costa"
-                required
-              />
-            </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="emp-signup-company" className="text-xs font-semibold">
+              Empresa onde trabalha
+            </Label>
+            <Input
+              id="emp-signup-company"
+              value={form.companyName}
+              onChange={(e) => setForm({ ...form, companyName: e.target.value })}
+              placeholder="Nome da empresa"
+              readOnly={Boolean(companyFromLink)}
+              className="rounded-xl h-11"
+              required
+            />
+          </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="emp-signup-company">Empresa onde trabalha</Label>
-              <Input
-                id="emp-signup-company"
-                value={form.companyName}
-                onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                placeholder="Ex: Acme Tecnologia"
-                readOnly={Boolean(companyFromLink)}
-                required
-              />
-            </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="emp-signup-email" className="text-xs font-semibold">
+              Seu e-mail
+            </Label>
+            <Input
+              id="emp-signup-email"
+              type="email"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              placeholder="voce@email.com.br"
+              className="rounded-xl h-11"
+              required
+            />
+          </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="emp-signup-email">Seu e-mail</Label>
-              <Input
-                id="emp-signup-email"
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="voce@empresa.com.br"
-                required
-              />
-            </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="emp-signup-password" className="text-xs font-semibold">
+              Senha privada
+            </Label>
+            <Input
+              id="emp-signup-password"
+              type="password"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              placeholder="Mínimo 6 caracteres"
+              className="rounded-xl h-11"
+              required
+            />
+          </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="emp-signup-password">Crie uma senha privada</Label>
-              <Input
-                id="emp-signup-password"
-                type="password"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-                placeholder="Mínimo 6 caracteres"
-                required
-              />
-            </div>
+          <div className="flex items-start gap-2 rounded-2xl bg-secondary/70 p-3 text-xs text-secondary-foreground">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+            <span>Sigilo total (LGPD): o RH da sua empresa nunca vê seus dados financeiros.</span>
+          </div>
 
-            <div className="flex items-start gap-2 rounded-lg bg-secondary/60 p-3 text-xs text-muted-foreground">
-              <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
-              <span>Nenhum dado financeiro inserido na plataforma é visível para o RH da sua empresa.</span>
-            </div>
+          <Button type="submit" size="lg" className="w-full h-12 rounded-full font-semibold" disabled={loading}>
+            {loading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Preparando seu espaço...
+              </>
+            ) : (
+              "Entrar no Meu Plano (R$ 0)"
+            )}
+          </Button>
 
-            <Button type="submit" size="lg" className="w-full font-semibold" disabled={loading}>
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Ativando benefício...
-                </>
-              ) : (
-                "Ativar meu plano financeiro (R$ 0)"
-              )}
-            </Button>
-
-            <div className="flex justify-between pt-2 text-xs">
-              <button
-                type="button"
-                onClick={() => navigate("/login")}
-                className="font-medium text-primary hover:underline"
-              >
-                Já tenho conta • Entrar
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate("/")}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                Voltar ao site
-              </button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+          <div className="flex justify-between pt-1 text-xs">
+            <button
+              type="button"
+              onClick={() => navigate("/login")}
+              className="font-semibold text-primary hover:underline"
+            >
+              Já tenho conta
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="text-muted-foreground hover:text-foreground"
+            >
+              Voltar ao início
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };

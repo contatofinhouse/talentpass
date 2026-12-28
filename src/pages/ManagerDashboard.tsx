@@ -4,9 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Papa from "papaparse";
 import {
   Loader2,
-  Users,
-  FileCheck2,
-  ShieldCheck,
+  Sparkles,
   Key,
   Trash2,
   Upload,
@@ -15,7 +13,6 @@ import {
   LogOut,
   HeartPulse,
   Lock,
-  Building2,
   CheckCircle2,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase";
@@ -23,7 +20,6 @@ import { useProfile } from "@/hooks/useProfile";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useEmployeeActions, Employee } from "@/hooks/useEmployeeActions";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -51,9 +47,9 @@ interface WellnessSummary {
 
 const DEMO_EMPLOYEES: Employee[] = [
   { id: "d-1", name: "Mariana Costa", email: "mariana@acmetech.com.br", created_at: "2026-11-10" },
-  { id: "d-2", name: "Rafael Mendes", email: "rafael@acmetech.com.br", created_at: "2026-11-11" },
-  { id: "d-3", name: "Camila Rocha", email: "camila@acmetech.com.br", created_at: "2026-11-14" },
-  { id: "d-4", name: "Pedro Henrique", email: "pedro@acmetech.com.br", created_at: "2026-11-18" },
+  { id: "d-2", name: "Camila Rocha", email: "camila@acmetech.com.br", created_at: "2026-11-14" },
+  { id: "d-3", name: "Beatriz Almeida", email: "beatriz@acmetech.com.br", created_at: "2026-11-16" },
+  { id: "d-4", name: "Rafael Mendes", email: "rafael@acmetech.com.br", created_at: "2026-11-18" },
 ];
 
 export default function ManagerDashboard({ demoMode = false }: ManagerDashboardProps) {
@@ -80,26 +76,25 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
   } = useEmployeeActions({ userId: user?.id, role: role || "manager" });
 
   const companyName = demoMode
-    ? "Acme Tecnologia Brasil Ltda"
+    ? "Acme Tecnologia Brasil"
     : profile?.company_name || user?.user_metadata?.company_name || "Empresa Parceira";
 
   const managerName = demoMode
-    ? "Fernanda Oliveira (RH)"
-    : profile?.name || user?.user_metadata?.name || "Gestor de RH";
+    ? "Fernanda Oliveira (Gestora de Pessoas)"
+    : profile?.name || user?.user_metadata?.name || "Gestão de Pessoas";
 
   const shareableInviteLink = `${window.location.origin}/cadastro-colaborador?empresa=${encodeURIComponent(
     companyName
   )}${user?.id ? `&gestor=${encodeURIComponent(user.id)}` : ""}`;
 
-  // Garante ativação gratuita automática (sem paywall antigo de trial) e carrega dados
   useEffect(() => {
     if (demoMode) {
       setSummary({
         total_invited: 84,
         total_checkups: 61,
         anonymity_locked: false,
-        avg_score: 68,
-        avg_stress: 2.6,
+        avg_score: 71,
+        avg_stress: 2.4,
         debt_focus_pct: 41,
       });
       return;
@@ -121,7 +116,7 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
           setSummary(data as WellnessSummary);
         }
       } catch {
-        // RPC opcional caso migração SQL ainda não tenha sido aplicada
+        // RPC opcional
       }
     })();
   }, [demoMode, user?.id, profile, fetchEmployees]);
@@ -148,7 +143,7 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
         ...prev,
       ]);
       setEmployeeForm({ name: "", email: "" });
-      toast({ title: "Convite simulado enviado!", description: "Colaborador adicionado à lista." });
+      toast({ title: "Acesso liberado!", description: "Convite adicionado à lista da equipe." });
       return;
     }
 
@@ -187,16 +182,16 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
         setCsvImporting(false);
         if (csvInputRef.current) csvInputRef.current.value = "";
         toast({
-          title: imported > 0 ? "Importação concluída" : "Nenhuma linha válida encontrada",
+          title: imported > 0 ? "Planilha importada!" : "Verifique as colunas",
           description:
             imported > 0
-              ? `${imported} colaborador(es) processado(s) com sucesso.`
-              : "Use colunas 'nome' e 'email' no arquivo CSV.",
+              ? `${imported} pessoa(s) liberada(s) com sucesso.`
+              : "Use colunas 'nome' e 'email' no CSV.",
         });
       },
       error: () => {
         setCsvImporting(false);
-        toast({ title: "Erro ao ler CSV", variant: "destructive" });
+        toast({ title: "Erro ao ler arquivo CSV", variant: "destructive" });
       },
     });
   };
@@ -205,11 +200,11 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
     try {
       await navigator.clipboard.writeText(shareableInviteLink);
       toast({
-        title: "Link corporativo copiado!",
-        description: "Compartilhe no Slack, Teams ou WhatsApp interno da empresa.",
+        title: "Link copiado!",
+        description: "Envie no WhatsApp ou Slack da equipe.",
       });
     } catch {
-      toast({ title: "Copie o link exibido no campo", description: shareableInviteLink });
+      toast({ title: "Link pronto para copiar", description: shareableInviteLink });
     }
   };
 
@@ -217,8 +212,8 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
     const { current, new: newPass, confirm } = passwordForm;
     if (!current || !newPass || !confirm || newPass.length < 6 || newPass !== confirm) {
       toast({
-        title: "Verifique os campos",
-        description: "A nova senha deve ter no mínimo 6 caracteres e coincidir com a confirmação.",
+        title: "Verifique a senha",
+        description: "Mínimo de 6 caracteres e confirmação idêntica.",
         variant: "destructive",
       });
       return;
@@ -239,7 +234,7 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
     if (error) {
       toast({ title: "Erro", description: error.message, variant: "destructive" });
     } else {
-      toast({ title: "Senha alterada com sucesso." });
+      toast({ title: "Senha atualizada!" });
       setIsChangePasswordOpen(false);
       setPasswordForm({ current: "", new: "", confirm: "", loading: false });
     }
@@ -257,26 +252,26 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
   const totalEligibleDisplay = demoMode ? 80 + demoEmployees.length : activeList.length;
 
   return (
-    <div className={demoMode ? "space-y-6" : "min-h-screen bg-background pb-16"}>
+    <div className={demoMode ? "space-y-5" : "min-h-screen bg-background pb-16"}>
       {!demoMode && (
-        <header className="no-print sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
-          <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        <header className="no-print sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
+          <div className="container mx-auto flex h-16 items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <ShieldCheck className="h-5 w-5" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <Sparkles className="h-4 w-4" />
               </div>
               <div>
-                <div className="text-base font-extrabold leading-none">TalentPass • Portal do RH</div>
-                <div className="text-xs text-muted-foreground mt-0.5">{companyName}</div>
+                <div className="font-display text-base font-bold leading-none">talentpass • RH</div>
+                <div className="text-[11px] text-muted-foreground mt-0.5">{companyName}</div>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-md bg-accent/15 px-2.5 py-1 text-xs font-bold text-accent">
+              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-primary">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Plano Corporativo Gratuito (R$ 0)
+                Parceria Gratuita (R$ 0)
               </span>
-              <Button variant="ghost" size="sm" onClick={handleLogout} className="text-xs">
+              <Button variant="ghost" size="sm" onClick={handleLogout} className="rounded-full text-xs">
                 <LogOut className="mr-1.5 h-3.5 w-3.5" />
                 Sair
               </Button>
@@ -285,306 +280,276 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
         </header>
       )}
 
-      <div className={demoMode ? "space-y-6" : "container mx-auto px-4 pt-6 space-y-6"}>
-        {/* KPIs Agregados e Anônimos */}
-        <div className="no-print grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="rounded-xl border bg-card p-4 shadow-sm">
-            <div className="text-xs text-muted-foreground">Colaboradores Elegíveis</div>
-            <div className="font-mono-num mt-1 text-2xl font-extrabold">{totalEligibleDisplay}</div>
-            <div className="mt-0.5 text-xs text-accent font-medium">Vidas liberadas sem limite</div>
+      <div className={demoMode ? "space-y-5" : "container mx-auto pt-5 space-y-6"}>
+        {/* KPIs Lean do RH */}
+        <div className="no-print grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="rounded-3xl border bg-card p-4 sm:p-5 shadow-sm">
+            <div className="text-xs text-muted-foreground">Pessoas Elegíveis</div>
+            <div className="font-mono-num mt-1 text-2xl font-bold">{totalEligibleDisplay}</div>
+            <div className="mt-0.5 text-[11px] text-primary font-medium">Acesso ilimitado</div>
           </div>
 
-          <div className="rounded-xl border bg-card p-4 shadow-sm">
-            <div className="text-xs text-muted-foreground">Saúde Financeira Média</div>
-            <div className="font-mono-num mt-1 text-2xl font-extrabold">
+          <div className="rounded-3xl border bg-card p-4 sm:p-5 shadow-sm">
+            <div className="text-xs text-muted-foreground">Índice de Tranquilidade</div>
+            <div className="font-mono-num mt-1 text-2xl font-bold">
               {summary && !summary.anonymity_locked && summary.avg_score !== null ? (
                 <>
                   {summary.avg_score}
                   <span className="text-sm font-normal text-muted-foreground">/100</span>
                 </>
               ) : (
-                <span className="text-sm font-semibold text-muted-foreground">Aguardando ≥ 3 check-ups</span>
+                <span className="text-xs font-semibold text-muted-foreground">Mín. 3 adesões (LGPD)</span>
               )}
             </div>
-            <div className="mt-0.5 text-xs text-muted-foreground">Indicador anônimo (LGPD)</div>
+            <div className="mt-0.5 text-[11px] text-muted-foreground">Média anônima</div>
           </div>
 
-          <div className="rounded-xl border bg-card p-4 shadow-sm">
-            <div className="text-xs text-muted-foreground">Status Adequação NR-1</div>
-            <div className="mt-1 text-lg font-extrabold text-primary">Programa Ativo</div>
-            <div className="mt-0.5 text-xs text-muted-foreground">Portaria MTE 1.419/24</div>
+          <div className="rounded-3xl border bg-card p-4 sm:p-5 shadow-sm">
+            <div className="text-xs text-muted-foreground">Saúde Mental (NR-1)</div>
+            <div className="font-display mt-1 text-lg font-semibold text-primary">Ativo</div>
+            <div className="mt-0.5 text-[11px] text-muted-foreground">Portaria 1.419/24</div>
           </div>
 
-          <div className="rounded-xl border bg-card p-4 shadow-sm">
-            <div className="text-xs text-muted-foreground">Fatura Mensal RH</div>
-            <div className="font-mono-num mt-1 text-2xl font-extrabold text-accent">R$ 0,00</div>
-            <div className="mt-0.5 text-xs text-muted-foreground">Isenção permanente</div>
+          <div className="rounded-3xl bg-fortune-velvet p-4 sm:p-5 shadow-sm text-white">
+            <div className="text-xs text-emerald-100">Custo para o RH</div>
+            <div className="font-mono-num mt-1 text-2xl font-bold">R$ 0</div>
+            <div className="mt-0.5 text-[11px] text-emerald-200">Sempre isento</div>
           </div>
         </div>
 
-        {/* Sub-navegação do RH */}
-        <div className="no-print flex flex-wrap items-center gap-2 border-b pb-3">
-          <Button
+        {/* Barra Segmentada do RH */}
+        <div
+          className={`no-print grid ${
+            demoMode ? "grid-cols-2 max-w-sm" : "grid-cols-3 max-w-md"
+          } gap-1.5 rounded-full border bg-card p-1.5 shadow-sm`}
+        >
+          <button
+            type="button"
             id="hr-tab-employees"
-            size="sm"
-            variant={activeTab === "employees" ? "default" : "outline"}
             onClick={() => setActiveTab("employees")}
-            className="text-xs font-semibold"
+            className={`rounded-full py-2 px-3 text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === "employees"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <Users className="mr-1.5 h-3.5 w-3.5" />
-            Colaboradores &amp; Convites
-          </Button>
-          <Button
+            Equipe
+          </button>
+          <button
+            type="button"
             id="hr-tab-nr1"
-            size="sm"
-            variant={activeTab === "nr1" ? "default" : "outline"}
             onClick={() => setActiveTab("nr1")}
-            className="text-xs font-semibold"
+            className={`rounded-full py-2 px-3 text-xs sm:text-sm font-semibold transition-all ${
+              activeTab === "nr1"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            <FileCheck2 className="mr-1.5 h-3.5 w-3.5" />
-            Evidência NR-1 &amp; Saúde Mental (PDF)
-          </Button>
+            Dossiê NR-1
+          </button>
           {!demoMode && (
-            <Button
+            <button
+              type="button"
               id="hr-tab-profile"
-              size="sm"
-              variant={activeTab === "profile" ? "default" : "outline"}
               onClick={() => setActiveTab("profile")}
-              className="text-xs font-semibold"
+              className={`rounded-full py-2 px-3 text-xs sm:text-sm font-semibold transition-all ${
+                activeTab === "profile"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
-              <Building2 className="mr-1.5 h-3.5 w-3.5" />
-              Dados da Empresa
-            </Button>
+              Empresa
+            </button>
           )}
         </div>
 
-        {/* ABA 1: GESTÃO DE ELEGIBILIDADE (LINK + INDIVIDUAL + CSV) */}
+        {/* ABA 1: EQUIPE */}
         {activeTab === "employees" && (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             <div className="lg:col-span-5 space-y-5">
               {/* Link Compartilhável */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-base">Link Rápido de Adesão da Equipe</CardTitle>
-                  <CardDescription className="text-xs">
-                    Envie nos canais internos da empresa para que os colaboradores ativem o benefício sozinhos.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-2.5">
-                  <div className="flex gap-2">
-                    <Input value={shareableInviteLink} readOnly className="text-xs font-mono" />
-                    <Button size="sm" variant="outline" onClick={handleCopyInviteLink} className="shrink-0">
-                      <Copy className="mr-1.5 h-3.5 w-3.5" />
-                      Copiar
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Convite Individual & Upload CSV */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-base">Convidar Colaboradores por E-mail ou CSV</CardTitle>
-                  <CardDescription className="text-xs">
-                    Sem limite de vidas no plano corporativo gratuito.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <Input
-                    placeholder="Nome completo do colaborador"
-                    value={employeeForm.name}
-                    onChange={(e) => setEmployeeForm({ ...employeeForm, name: e.target.value })}
-                  />
-                  <Input
-                    type="email"
-                    placeholder="colaborador@empresa.com.br"
-                    value={employeeForm.email}
-                    onChange={(e) => setEmployeeForm({ ...employeeForm, email: e.target.value })}
-                  />
+              <div className="rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-3">
+                <h2 className="font-display text-lg font-semibold">Link Rápido da Empresa</h2>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Compartilhe no grupo da equipe para ativação imediata pelo celular.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <Input value={shareableInviteLink} readOnly className="rounded-xl text-xs h-11" />
                   <Button
-                    id="hr-btn-add-employee"
-                    className="w-full font-semibold"
-                    onClick={handleAddSingle}
-                    disabled={employeesLoading}
-                  >
-                    {employeesLoading ? "Enviando..." : "Liberar acesso gratuito"}
-                  </Button>
-
-                  <div className="relative py-1 text-center text-xs text-muted-foreground">ou em lote</div>
-
-                  <input
-                    ref={csvInputRef}
-                    type="file"
-                    accept=".csv"
-                    className="hidden"
-                    onChange={handleCsvUpload}
-                  />
-                  <Button
-                    type="button"
                     variant="outline"
-                    className="w-full text-xs font-semibold"
-                    disabled={csvImporting}
-                    onClick={() => csvInputRef.current?.click()}
+                    onClick={handleCopyInviteLink}
+                    className="rounded-full h-11 px-5 text-xs font-semibold shrink-0"
                   >
-                    <Upload className="mr-1.5 h-3.5 w-3.5" />
-                    {csvImporting ? "Importando planilha..." : "Importar planilha CSV (colunas: nome, email)"}
+                    <Copy className="mr-1.5 h-3.5 w-3.5" />
+                    Copiar link
                   </Button>
+                </div>
+              </div>
 
-                  <div className="flex items-start gap-2 rounded-lg bg-secondary/60 p-3 text-xs text-muted-foreground">
-                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
-                    <span>
-                      Conforme a LGPD, respostas individuais de dívidas, renda e estresse nunca são exibidas ao RH.
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
+              {/* Convite Individual ou CSV */}
+              <div className="rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-3.5">
+                <h2 className="font-display text-lg font-semibold">Convidar por E-mail ou Planilha</h2>
+                <Input
+                  placeholder="Nome da pessoa"
+                  value={employeeForm.name}
+                  onChange={(e) => setEmployeeForm({ ...employeeForm, name: e.target.value })}
+                  className="rounded-xl h-11"
+                />
+                <Input
+                  type="email"
+                  placeholder="email@empresa.com.br"
+                  value={employeeForm.email}
+                  onChange={(e) => setEmployeeForm({ ...employeeForm, email: e.target.value })}
+                  className="rounded-xl h-11"
+                />
+                <Button
+                  id="hr-btn-add-employee"
+                  className="w-full rounded-full h-11 font-semibold"
+                  onClick={handleAddSingle}
+                  disabled={employeesLoading}
+                >
+                  {employeesLoading ? "Enviando..." : "Liberar benefício gratuito"}
+                </Button>
+
+                <input
+                  ref={csvInputRef}
+                  type="file"
+                  accept=".csv"
+                  className="hidden"
+                  onChange={handleCsvUpload}
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full rounded-full h-11 text-xs font-semibold"
+                  disabled={csvImporting}
+                  onClick={() => csvInputRef.current?.click()}
+                >
+                  <Upload className="mr-1.5 h-3.5 w-3.5" />
+                  {csvImporting ? "Importando..." : "Subir planilha CSV (nome, email)"}
+                </Button>
+
+                <div className="flex items-start gap-2 rounded-2xl bg-secondary/60 p-3 text-xs text-muted-foreground">
+                  <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                  <span>Respostas financeiras individuais são protegidas por sigilo absoluto (LGPD).</span>
+                </div>
+              </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-base">Base de Colaboradores Convidados</CardTitle>
-                  <CardDescription className="text-xs">
-                    {activeList.length} registro(s) gerenciados diretamente por e-mail
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {activeList.length === 0 ? (
-                    <div className="rounded-lg border border-dashed p-8 text-center text-xs text-muted-foreground">
-                      Nenhum colaborador convidado individualmente ainda. Copie o link rápido ao lado ou adicione o
-                      primeiro e-mail.
+            <div className="lg:col-span-7 rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-lg font-semibold">Pessoas Convidadas</h2>
+                <span className="text-xs text-muted-foreground">{activeList.length} cadastros</span>
+              </div>
+
+              {activeList.length === 0 ? (
+                <div className="rounded-2xl border border-dashed p-8 text-center text-xs text-muted-foreground">
+                  Copie o link rápido ao lado ou adicione o primeiro e-mail da equipe.
+                </div>
+              ) : (
+                <div className="divide-y">
+                  {activeList.map((emp) => (
+                    <div key={emp.id} className="flex items-center justify-between py-3 gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold truncate">{emp.name}</p>
+                        <p className="text-xs text-muted-foreground truncate">{emp.email}</p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                          Ativo
+                        </span>
+                        {!demoMode && (
+                          <Button variant="ghost" size="sm" onClick={() => deleteEmployee(emp.id)}>
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        )}
+                      </div>
                     </div>
-                  ) : (
-                    <div className="divide-y">
-                      {activeList.map((emp) => (
-                        <div key={emp.id} className="flex items-center justify-between py-3 gap-3">
-                          <div className="min-w-0">
-                            <p className="text-sm font-semibold truncate">{emp.name}</p>
-                            <p className="text-xs text-muted-foreground truncate">{emp.email}</p>
-                          </div>
-                          <div className="flex items-center gap-2 shrink-0">
-                            <span className="rounded bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-accent">
-                              Elegível
-                            </span>
-                            {!demoMode && (
-                              <Button variant="ghost" size="sm" onClick={() => deleteEmployee(emp.id)}>
-                                <Trash2 className="h-4 w-4 text-destructive" />
-                              </Button>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}
 
-        {/* ABA 2: DOSSIÊ DE EVIDÊNCIA NR-1 & LEI 14.831 (IMPRIMÍVEL / PDF) */}
+        {/* ABA 2: DOSSIÊ NR-1 */}
         {activeTab === "nr1" && (
-          <Card className="border-2 border-primary/25">
-            <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b">
+          <div className="rounded-3xl border-2 border-primary/25 bg-card p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b pb-5">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
                   <HeartPulse className="h-4 w-4" />
-                  Documento de Evidência Preventiva • PGR / GRO
+                  Evidência Preventiva • NR-1 &amp; Lei 14.831/24
                 </div>
-                <CardTitle className="text-xl">
-                  Relatório Institucional de Apoio à Saúde Mental e Prevenção ao Estresse Financeiro
-                </CardTitle>
-                <CardDescription>
-                  Adequação à Portaria MTE nº 1.419/2024 (Nova NR-1) e diretrizes da Lei Federal nº 14.831/2024
-                </CardDescription>
+                <h2 className="font-display text-xl sm:text-2xl font-bold">
+                  Relatório de Apoio à Saúde Emocional e Bem-Estar Financeiro
+                </h2>
               </div>
-              <Button id="hr-btn-print-nr1" onClick={() => window.print()} className="no-print shrink-0 font-semibold">
+              <Button
+                id="hr-btn-print-nr1"
+                onClick={() => window.print()}
+                className="no-print rounded-full h-11 px-6 font-semibold shrink-0"
+              >
                 <Printer className="mr-2 h-4 w-4" />
-                Imprimir / Salvar PDF
+                Salvar PDF
               </Button>
-            </CardHeader>
+            </div>
 
-            <CardContent className="pt-6 space-y-6 text-sm">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 rounded-xl bg-secondary/50 p-4">
-                <div>
-                  <div className="text-xs text-muted-foreground">Organização Beneficiária</div>
-                  <div className="font-bold mt-0.5">{companyName}</div>
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">Responsável RH / SST</div>
-                  <div className="font-bold mt-0.5">{managerName}</div>
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">Data de Emissão</div>
-                  <div className="font-mono-num font-bold mt-0.5">
-                    {new Date().toLocaleDateString("pt-BR")}
-                  </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 rounded-2xl bg-secondary/50 p-4 text-sm">
+              <div>
+                <div className="text-xs text-muted-foreground">Empresa</div>
+                <div className="font-semibold mt-0.5">{companyName}</div>
+              </div>
+              <div>
+                <div className="text-xs text-muted-foreground">Gestão Responsável</div>
+                <div className="font-semibold mt-0.5">{managerName}</div>
+              </div>
+              <div>
+                <div className="text-xs text-muted-foreground">Emissão</div>
+                <div className="font-mono-num font-semibold mt-0.5">
+                  {new Date().toLocaleDateString("pt-BR")}
                 </div>
               </div>
+            </div>
 
-              <div className="space-y-2">
-                <h3 className="font-bold text-base">1. Escopo da Medida Preventiva Implementada</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  A organização mantém ativo, de forma gratuita e universal para seu quadro elegível, o programa
-                  contínuo <strong>TalentPass de Planejamento Financeiro e Redução de Estresse</strong>, visando mitigar
-                  fatores externos e psicossociais associados a ansiedade, endividamento severo, perda de concentração e
-                  desgaste emocional dos trabalhadores.
-                </p>
+            <div className="space-y-2 text-sm">
+              <h3 className="font-display text-lg font-semibold">Medida Preventiva Documentada (PGR / GRO)</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                A empresa disponibiliza gratuitamente a toda a equipe o programa contínuo{" "}
+                <strong>TalentPass de Saúde Financeira e Prevenção ao Estresse</strong>, atuando na mitigação de fatores
+                psicossociais ligados à ansiedade financeira, conforme diretrizes da Portaria MTE nº 1.419/2024 (NR-1) e
+                Lei nº 14.831/2024.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl border p-4">
+                <div className="text-xs text-muted-foreground">Cobertura</div>
+                <div className="font-mono-num text-lg font-bold mt-0.5">{totalEligibleDisplay} pessoas</div>
               </div>
-
-              <div className="space-y-2">
-                <h3 className="font-bold text-base">2. Recursos Disponibilizados aos Trabalhadores</h3>
-                <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground">
-                  <li>Autoavaliação individual e confidencial de saúde financeira e nível de estresse percebido;</li>
-                  <li>Ferramenta prática de estruturação orçamentária (Método 50/30/20) e formação de reserva;</li>
-                  <li>Trilhas educativas rápidas sobre prevenção ao superendividamento e proteção familiar;</li>
-                  <li>Canal de acolhimento e orientação individual 1:1 com especialista financeiro sem custo.</li>
-                </ul>
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="font-bold text-base">3. Indicadores Agregados &amp; Governança LGPD</h3>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div className="rounded-lg border p-3.5">
-                    <div className="text-xs text-muted-foreground">Cobertura Disponibilizada</div>
-                    <div className="font-mono-num text-lg font-bold mt-0.5">
-                      {totalEligibleDisplay} colaboradores
-                    </div>
-                  </div>
-                  <div className="rounded-lg border p-3.5">
-                    <div className="text-xs text-muted-foreground">Índice Médio de Saúde Financeira</div>
-                    <div className="font-mono-num text-lg font-bold mt-0.5">
-                      {summary && !summary.anonymity_locked && summary.avg_score !== null
-                        ? `${summary.avg_score} / 100`
-                        : "Protegido (< 3 respostas)"}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border p-3.5">
-                    <div className="text-xs text-muted-foreground">Proteção de Dados Individuais</div>
-                    <div className="text-sm font-bold text-accent mt-1">100% Anonimizado (Lei 13.709/18)</div>
-                  </div>
+              <div className="rounded-2xl border p-4">
+                <div className="text-xs text-muted-foreground">Índice Médio do Time</div>
+                <div className="font-mono-num text-lg font-bold mt-0.5">
+                  {summary && !summary.anonymity_locked && summary.avg_score !== null
+                    ? `${summary.avg_score} / 100`
+                    : "Anonimizado (< 3 respostas)"}
                 </div>
               </div>
-
-              <div className="border-t pt-4 text-xs text-muted-foreground">
-                Documento emitido digitalmente pela plataforma TalentPass (talentpass.com.br • CNPJ 60.806.192/0001-50)
-                para composição de evidências de programas de bem-estar no PGR/GRO (NR-1) e iniciativas correlatas à Lei
-                nº 14.831/2024.
+              <div className="rounded-2xl border p-4">
+                <div className="text-xs text-muted-foreground">Governança de Dados</div>
+                <div className="text-sm font-bold text-primary mt-1">100% Sigiloso (LGPD)</div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         )}
 
-        {/* ABA 3: PERFIL DA EMPRESA */}
+        {/* ABA 3: DADOS DA EMPRESA */}
         {!demoMode && activeTab === "profile" && (
-          <Card>
-            <CardHeader>
-              <CardTitle>Dados Cadastrais da Empresa</CardTitle>
-              <CardDescription>Parceria Corporativa TalentPass • Isenta de Mensalidade</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
+          <div className="rounded-3xl border bg-card p-6 sm:p-8 shadow-sm space-y-4 max-w-xl">
+            <h2 className="font-display text-xl font-bold">Cadastro da Empresa</h2>
+            <div className="space-y-2 text-sm">
               <p>
-                <strong>Gestor:</strong> {profile?.name || "—"}
+                <strong>Responsável:</strong> {profile?.name || "—"}
               </p>
               <p>
                 <strong>Empresa:</strong> {profile?.company_name || "—"}
@@ -595,49 +560,54 @@ export default function ManagerDashboard({ demoMode = false }: ManagerDashboardP
               <p>
                 <strong>Telefone:</strong> {profile?.phone || "—"}
               </p>
+            </div>
 
-              <div className="pt-3">
-                <Dialog open={isChangePasswordOpen} onOpenChange={setIsChangePasswordOpen}>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" size="sm">
-                      <Key className="mr-2 h-4 w-4" /> Alterar Senha
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogHeader>
-                      <DialogTitle>Alterar Senha</DialogTitle>
-                      <DialogDescription>Digite sua senha atual e defina uma nova senha.</DialogDescription>
-                    </DialogHeader>
-                    <div className="space-y-3 py-3">
-                      <Input
-                        type="password"
-                        placeholder="Senha atual"
-                        value={passwordForm.current}
-                        onChange={(e) => setPasswordForm((f) => ({ ...f, current: e.target.value }))}
-                      />
-                      <Input
-                        type="password"
-                        placeholder="Nova senha"
-                        value={passwordForm.new}
-                        onChange={(e) => setPasswordForm((f) => ({ ...f, new: e.target.value }))}
-                      />
-                      <Input
-                        type="password"
-                        placeholder="Confirmar nova senha"
-                        value={passwordForm.confirm}
-                        onChange={(e) => setPasswordForm((f) => ({ ...f, confirm: e.target.value }))}
-                      />
-                    </div>
-                    <DialogFooter>
-                      <Button onClick={handleChangePassword} disabled={passwordForm.loading}>
-                        Salvar nova senha
-                      </Button>
-                    </DialogFooter>
-                  </DialogContent>
-                </Dialog>
-              </div>
-            </CardContent>
-          </Card>
+            <Dialog open={isChangePasswordOpen} onOpenChange={setIsChangePasswordOpen}>
+              <DialogTrigger asChild>
+                <Button variant="outline" className="rounded-full h-10 px-5 text-xs font-semibold">
+                  <Key className="mr-2 h-3.5 w-3.5" /> Alterar Senha
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="rounded-3xl sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle className="font-display">Alterar Senha</DialogTitle>
+                  <DialogDescription>Atualize sua senha de acesso ao Portal do RH.</DialogDescription>
+                </DialogHeader>
+                <div className="space-y-3 py-2">
+                  <Input
+                    type="password"
+                    placeholder="Senha atual"
+                    className="rounded-xl h-11"
+                    value={passwordForm.current}
+                    onChange={(e) => setPasswordForm((f) => ({ ...f, current: e.target.value }))}
+                  />
+                  <Input
+                    type="password"
+                    placeholder="Nova senha"
+                    className="rounded-xl h-11"
+                    value={passwordForm.new}
+                    onChange={(e) => setPasswordForm((f) => ({ ...f, new: e.target.value }))}
+                  />
+                  <Input
+                    type="password"
+                    placeholder="Confirmar nova senha"
+                    className="rounded-xl h-11"
+                    value={passwordForm.confirm}
+                    onChange={(e) => setPasswordForm((f) => ({ ...f, confirm: e.target.value }))}
+                  />
+                </div>
+                <DialogFooter>
+                  <Button
+                    className="rounded-full h-11 px-6 font-semibold"
+                    onClick={handleChangePassword}
+                    disabled={passwordForm.loading}
+                  >
+                    Salvar
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </div>
         )}
       </div>
     </div>

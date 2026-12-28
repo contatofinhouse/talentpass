@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ShieldCheck, ArrowLeft, User, Building2, TrendingUp } from "lucide-react";
+import { Sparkles, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmployeeDashboard from "@/pages/EmployeeDashboard";
 import ManagerDashboard from "@/pages/ManagerDashboard";
@@ -13,64 +13,80 @@ const DemoPlayground = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16">
-      <header className="no-print sticky top-0 z-50 border-b bg-card/95 backdrop-blur">
-        <div className="container mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="text-xs px-2">
-              <ArrowLeft className="mr-1 h-4 w-4" />
-              Site
-            </Button>
+      <header className="no-print sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-md">
+        <div className="container mx-auto py-3 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <ShieldCheck className="h-4 w-4" />
-              </div>
-              <div>
-                <div className="text-sm font-extrabold leading-none">TalentPass • Demo Interativa</div>
-                <div className="text-[11px] text-muted-foreground">Teste todas as pontas sem criar conta</div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => navigate("/")}
+                className="rounded-full h-9 px-2.5 text-xs"
+              >
+                <ArrowLeft className="mr-1 h-4 w-4" />
+                Voltar
+              </Button>
+              <div className="flex items-center gap-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <Sparkles className="h-3.5 w-3.5" />
+                </div>
+                <span className="font-display text-base font-bold">talentpass</span>
+                <span className="hidden sm:inline text-xs text-muted-foreground">• Demo Interativa</span>
               </div>
             </div>
+
+            <Button
+              size="sm"
+              onClick={() => navigate("/signup")}
+              className="rounded-full h-9 px-4 text-xs font-semibold"
+            >
+              Ativar no RH (R$ 0)
+            </Button>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto">
-            <Button
+          {/* Barra segmentada 100% responsiva no mobile (sem corte lateral) */}
+          <div className="grid grid-cols-3 gap-1 rounded-full bg-secondary p-1 max-w-xl">
+            <button
+              type="button"
               id="demo-switch-employee"
-              size="sm"
-              variant={view === "employee" ? "default" : "outline"}
               onClick={() => setView("employee")}
-              className="text-xs font-semibold whitespace-nowrap"
+              className={`rounded-full py-2 px-2 text-xs font-semibold transition-all ${
+                view === "employee"
+                  ? "bg-card text-primary shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
-              <User className="mr-1.5 h-3.5 w-3.5" />
-              1. App Colaborador
-            </Button>
-            <Button
+              Colaboradora
+            </button>
+            <button
+              type="button"
               id="demo-switch-hr"
-              size="sm"
-              variant={view === "hr" ? "default" : "outline"}
               onClick={() => setView("hr")}
-              className="text-xs font-semibold whitespace-nowrap"
+              className={`rounded-full py-2 px-2 text-xs font-semibold transition-all ${
+                view === "hr"
+                  ? "bg-card text-primary shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
-              <Building2 className="mr-1.5 h-3.5 w-3.5" />
-              2. Portal RH &amp; NR-1
-            </Button>
-            <Button
+              Portal RH (NR-1)
+            </button>
+            <button
+              type="button"
               id="demo-switch-revenue"
-              size="sm"
-              variant={view === "revenue" ? "default" : "outline"}
               onClick={() => setView("revenue")}
-              className="text-xs font-semibold whitespace-nowrap"
+              className={`rounded-full py-2 px-2 text-xs font-semibold transition-all ${
+                view === "revenue"
+                  ? "bg-card text-primary shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
-              <TrendingUp className="mr-1.5 h-3.5 w-3.5" />
-              3. Motor de Receita
-            </Button>
+              Receita
+            </button>
           </div>
-
-          <Button size="sm" onClick={() => navigate("/signup")} className="hidden md:inline-flex text-xs font-semibold">
-            Cadastrar Empresa Real (R$ 0)
-          </Button>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 pt-6">
+      <main className="container mx-auto pt-5">
         {view === "employee" && (
           <EmployeeDashboard
             demoMode

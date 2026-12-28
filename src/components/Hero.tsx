@@ -1,45 +1,42 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Lock, FileCheck2, Calculator } from "lucide-react";
+import { ArrowRight, Lock, FileCheck2, HeartHandshake } from "lucide-react";
 
 const Hero = () => {
   const navigate = useNavigate();
   const [headcount, setHeadcount] = useState(120);
 
-  // Média nacional (FEBRABAN/Serasa): ~68% dos trabalhadores relatam estresse/ansiedade por finanças
-  const stressedEmployees = Math.round(headcount * 0.68);
-  const annualInterestSaved = Math.round(headcount * 0.28 * 4600);
+  const relievedPeople = Math.round(headcount * 0.68);
+  const annualSavings = Math.round(headcount * 0.28 * 4600);
 
   return (
-    <section className="border-b bg-card/60 py-12 sm:py-20">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Coluna Principal de Proposta de Valor */}
+    <section className="py-10 sm:py-20 border-b border-border/70">
+      <div className="container mx-auto">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Mensagem Principal Editorial & Acolhedora */}
           <div className="lg:col-span-7 space-y-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-primary">
-              Benefício Corporativo a Custo R$ 0 • Adequação NR-1 &amp; Lei 14.831/24
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              Bem-estar financeiro • Saúde emocional (NR-1) • Custo R$ 0
             </p>
 
-            <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl sm:leading-[1.12]">
-              Combata o estresse financeiro do seu time e proteja a saúde mental na empresa. Sem custo para o RH.
+            <h1 className="font-display text-[2.1rem] font-bold leading-[1.13] text-foreground sm:text-5xl lg:text-[3.35rem]">
+              Prosperidade e leveza financeira para quem faz sua empresa acontecer.
             </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              A nova <strong>NR-1 (Portaria MTE 1.419/24)</strong> exige ações documentadas contra fatores de estresse e
-              riscos psicossociais. Com o TalentPass, sua empresa oferece{" "}
-              <strong>planejamento financeiro individual 100% confidencial</strong> aos colaboradores e gera relatórios
-              agregados para o PGR — pagando <strong>R$ 0,00 por mês</strong>.
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Cuidar da saúde psicológica começa por tirar a equipe do sufoco. Ofereça planejamento financeiro
+              acolhedor, 100% sigiloso e alinhado à <strong>nova NR-1</strong> — sem nenhum custo para o RH.
             </p>
 
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
               <Button
                 id="hero-cta-signup-company"
                 size="lg"
-                className="font-semibold shadow-sm"
+                className="h-12 rounded-full px-7 text-sm font-semibold shadow-sm w-full sm:w-auto"
                 onClick={() => navigate("/signup")}
               >
-                Cadastrar minha empresa grátis
+                Levar para minha empresa (R$ 0)
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
 
@@ -47,61 +44,46 @@ const Hero = () => {
                 id="hero-cta-interactive-demo"
                 variant="outline"
                 size="lg"
-                className="bg-card font-semibold"
+                className="h-12 rounded-full bg-card px-7 text-sm font-semibold w-full sm:w-auto"
                 onClick={() => navigate("/demo")}
               >
-                Testar demo (Colaborador + RH)
+                Experimentar o app agora
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 pt-4 border-t sm:grid-cols-3">
-              <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                <div>
-                  <div className="text-sm font-bold">Custo R$ 0 Vitalício</div>
-                  <div className="text-xs text-muted-foreground">Sem mensalidade para empresa ou equipe</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <div>
-                  <div className="text-sm font-bold">Evidência para o PGR / NR-1</div>
-                  <div className="text-xs text-muted-foreground">Relatório preventivo de saúde emocional</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <div>
-                  <div className="text-sm font-bold">100% Sigiloso (LGPD)</div>
-                  <div className="text-xs text-muted-foreground">RH vê apenas indicadores anônimos</div>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-3 text-xs sm:text-sm font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <HeartHandshake className="h-4 w-4 text-primary" />
+                Zero mensalidade
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FileCheck2 className="h-4 w-4 text-primary" />
+                Relatório NR-1 &amp; Lei 14.831
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="h-4 w-4 text-primary" />
+                Sigilo absoluto (LGPD)
+              </span>
             </div>
           </div>
 
-          {/* Calculadora Interativa de Impacto Psicossocial & Financeiro para o RH */}
-          <div className="lg:col-span-5 rounded-2xl border bg-card p-6 shadow-sm space-y-5">
-            <div className="flex items-start justify-between gap-3 border-b pb-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Calculator className="h-4 w-4 text-primary" />
-                  <h2 className="text-base font-bold">Simulador de Impacto para o RH</h2>
-                </div>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  Estime o alívio psicossocial e financeiro na sua folha
-                </p>
-              </div>
-              <span className="rounded-md bg-secondary px-2.5 py-1 text-xs font-semibold text-secondary-foreground">
-                B2B Gratuito
+          {/* Card Verde Forte Fortuna: Simulador Lean para Gestoras de RH */}
+          <div className="lg:col-span-5 rounded-3xl bg-fortune-velvet p-6 sm:p-7 shadow-xl space-y-6">
+            <div className="space-y-1">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-200/90">
+                Simulador para Gestoras de RH
               </span>
+              <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
+                O impacto real na sua equipe
+              </h2>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3 rounded-2xl bg-white/10 p-4 backdrop-blur-sm">
               <div className="flex items-center justify-between text-sm">
-                <label htmlFor="hero-headcount-slider" className="font-medium text-muted-foreground">
-                  Número de colaboradores
+                <label htmlFor="hero-headcount-slider" className="text-emerald-100">
+                  Pessoas na empresa
                 </label>
-                <span className="font-mono-num font-bold text-foreground">{headcount} vidas</span>
+                <span className="font-mono-num text-lg font-bold text-white">{headcount} pessoas</span>
               </div>
               <input
                 id="hero-headcount-slider"
@@ -111,48 +93,30 @@ const Hero = () => {
                 step={5}
                 value={headcount}
                 onChange={(e) => setHeadcount(Number(e.target.value))}
-                className="w-full accent-primary cursor-pointer"
+                className="w-full cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] text-muted-foreground">
-                <span>15 vidas</span>
-                <span>250 vidas</span>
-                <span>1.000+ vidas</span>
-              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border bg-background p-3.5">
-                <div className="text-xs text-muted-foreground">Investimento do RH</div>
-                <div className="font-mono-num mt-1 text-xl font-extrabold text-accent">R$ 0,00</div>
-                <div className="mt-0.5 text-[11px] text-muted-foreground">Isento de taxa ou adesão</div>
+              <div className="rounded-2xl bg-white p-4 text-foreground">
+                <div className="text-xs text-muted-foreground">Custo para a empresa</div>
+                <div className="font-mono-num mt-1 text-2xl font-bold text-primary">R$ 0</div>
+                <div className="mt-0.5 text-[11px] text-muted-foreground">Sempre gratuito</div>
               </div>
 
-              <div className="rounded-xl border bg-background p-3.5">
-                <div className="text-xs text-muted-foreground">Pessoas sob estresse*</div>
-                <div className="font-mono-num mt-1 text-xl font-extrabold text-foreground">
-                  ~{stressedEmployees}
-                </div>
-                <div className="mt-0.5 text-[11px] text-muted-foreground">Acolhidas pelo programa</div>
+              <div className="rounded-2xl bg-white/12 p-4 text-white">
+                <div className="text-xs text-emerald-100">Acolhimento emocional</div>
+                <div className="font-mono-num mt-1 text-2xl font-bold">~{relievedPeople}</div>
+                <div className="mt-0.5 text-[11px] text-emerald-200/90">Pessoas com menos ansiedade</div>
               </div>
             </div>
 
-            <div className="rounded-xl border bg-secondary/50 p-4 space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-muted-foreground">Economia anual estimada em juros no time:</span>
-                <span className="font-mono-num font-bold text-accent">
-                  R$ {annualInterestSaved.toLocaleString("pt-BR")}
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-muted-foreground">Dossiê NR-1 / Lei 14.831 para auditoria:</span>
-                <span className="font-semibold text-primary">Emissão imediata em PDF</span>
-              </div>
+            <div className="flex items-center justify-between border-t border-white/15 pt-4 text-xs sm:text-sm">
+              <span className="text-emerald-100">Juros poupados pelo time/ano:</span>
+              <span className="font-mono-num font-bold text-emerald-200">
+                R$ {annualSavings.toLocaleString("pt-BR")}
+              </span>
             </div>
-
-            <p className="text-[11px] leading-relaxed text-muted-foreground">
-              *Baseado em levantamentos nacionais que apontam que 68% dos trabalhadores brasileiros sofrem perda de
-              concentração, insônia ou ansiedade ligadas a dívidas e desorganização financeira.
-            </p>
           </div>
         </div>
       </div>
