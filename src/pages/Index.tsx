@@ -1,6 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import VideoShowcase from "@/components/VideoShowcase";
 import Benefits from "@/components/Benefits";
+import ScreensShowcase from "@/components/ScreensShowcase";
 import Categories from "@/components/Categories";
 import Pricing from "@/components/Pricing";
 import CTA from "@/components/CTA";
@@ -13,7 +15,9 @@ const Index = () => {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <VideoShowcase />
         <Benefits />
+        <ScreensShowcase />
         <Categories />
         <Pricing />
         <CTA />

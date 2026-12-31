@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Lock, FileCheck2, HeartHandshake } from "lucide-react";
+import { ArrowRight, Lock, FileCheck2, HeartHandshake, Play } from "lucide-react";
 
 // Rendimento médio habitual Estado de SP (IBGE / PNAD Contínua): R$ 4.380/mês
 const SP_AVG_MONTHLY_WAGE = 4380;
@@ -74,6 +74,21 @@ const Hero = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-3 text-xs sm:text-sm font-medium text-muted-foreground">
+              <button
+                type="button"
+                id="hero-cta-watch-video"
+                onClick={() => {
+                  const el = document.getElementById("video-rh");
+                  if (el) {
+                    const top = el.getBoundingClientRect().top + window.scrollY - 72;
+                    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 font-semibold text-primary transition-colors hover:bg-primary/15"
+              >
+                <Play className="h-3.5 w-3.5 fill-primary" />
+                Assistir vídeo (45s)
+              </button>
               <span className="inline-flex items-center gap-1.5">
                 <HeartHandshake className="h-4 w-4 text-primary" />
                 Zero mensalidade

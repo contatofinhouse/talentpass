@@ -60,7 +60,23 @@ const Navbar = () => {
         </button>
 
         {/* Navegação Desktop */}
-        <div className="hidden items-center gap-8 lg:flex text-sm">
+        <div className="hidden items-center gap-6 xl:gap-8 lg:flex text-sm">
+          <button
+            type="button"
+            id="nav-link-video"
+            onClick={() => scrollToSection("video-rh")}
+            className="font-medium text-muted-foreground transition-colors hover:text-primary"
+          >
+            Vídeo (45s)
+          </button>
+          <button
+            type="button"
+            id="nav-link-telas"
+            onClick={() => scrollToSection("telas-plataforma")}
+            className="font-medium text-muted-foreground transition-colors hover:text-primary"
+          >
+            Telas
+          </button>
           <button
             type="button"
             id="nav-link-nr1"
@@ -132,6 +148,20 @@ const Navbar = () => {
       {mobileOpen && (
         <div className="border-t bg-card px-4 py-5 space-y-3 lg:hidden shadow-lg">
           <div className="flex flex-col space-y-1 text-sm">
+            <button
+              type="button"
+              onClick={() => scrollToSection("video-rh")}
+              className="rounded-xl px-3 py-2.5 text-left font-medium hover:bg-secondary"
+            >
+              Assistir Vídeo (45s • De RH para RH)
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("telas-plataforma")}
+              className="rounded-xl px-3 py-2.5 text-left font-medium hover:bg-secondary"
+            >
+              Ver Telas da Plataforma
+            </button>
             <button
               type="button"
               onClick={() => scrollToSection("nr1-saude-mental")}
