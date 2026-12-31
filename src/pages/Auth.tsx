@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase";
-import { Loader2 } from "lucide-react";
+import { Loader2, ShieldCheck } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import SeoHead from "@/components/SeoHead";
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -66,6 +67,12 @@ const Auth = () => {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center py-10 px-4">
+      <SeoHead
+        title="Acesso Seguro ao Portal | TalentPass"
+        description="Acesso autenticado via HTTPS/TLS 1.3 ao Plano Financeiro Pessoal ou Portal Corporativo de RH do TalentPass (Finhouse CNPJ 60.806.192/0001-50)."
+        canonicalPath="/login"
+        noindex
+      />
       <div className="w-full max-w-md rounded-3xl border bg-card p-6 sm:p-8 shadow-sm space-y-6">
         <div className="space-y-2">
           <button
@@ -89,6 +96,7 @@ const Auth = () => {
             <Input
               id="email"
               type="email"
+              autoComplete="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="voce@email.com.br"
@@ -104,6 +112,7 @@ const Auth = () => {
             <Input
               id="password"
               type="password"
+              autoComplete="current-password"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               placeholder="••••••••"
@@ -148,6 +157,13 @@ const Auth = () => {
               <button type="button" onClick={() => navigate("/")} className="hover:text-foreground">
                 Início
               </button>
+            </div>
+            <div className="pt-2 flex flex-col items-center gap-1 text-[11px] text-muted-foreground">
+              <Link to="/seguranca" className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Conexão Criptografada TLS 1.3 • Sigilo LGPD
+              </Link>
+              <span>Finhouse • CNPJ 60.806.192/0001-50</span>
             </div>
           </div>
         </form>

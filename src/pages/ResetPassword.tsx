@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
+import SeoHead from "@/components/SeoHead";
 
 const ResetPassword = () => {
   const [email, setEmail] = useState("");
@@ -38,11 +39,17 @@ const ResetPassword = () => {
       description: "Verifique seu e-mail para redefinir sua senha.",
     });
 
-    navigate("/"); // volta pra home ou login
+    navigate("/");
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 flex items-center justify-center py-12">
+      <SeoHead
+        title="Recuperação Segura de Senha | TalentPass"
+        description="Redefinição segura de senha da plataforma TalentPass."
+        canonicalPath="/resetpassword"
+        noindex
+      />
       <Card className="max-w-md mx-auto">
         <CardHeader>
           <CardTitle>Redefinir Senha</CardTitle>

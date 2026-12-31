@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ShieldCheck, Lock } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 
 const Footer = () => {
@@ -9,15 +10,24 @@ const Footer = () => {
           <div className="space-y-3">
             <BrandLogo size="sm" />
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Prosperidade financeira e saúde emocional para empresas modernas. Adequação à NR-1 e Lei 14.831/24 a custo
+              Plataforma corporativa B2B de saúde financeira, previdência e adequação à NR-1 (Lei 14.831/24) a custo
               zero para o RH.
             </p>
-            <p className="text-xs text-muted-foreground">CNPJ: 60.806.192/0001-50</p>
+            <p className="text-xs font-medium text-muted-foreground">Finhouse • CNPJ: 60.806.192/0001-50</p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Link
+                to="/seguranca"
+                className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-secondary/70 px-2.5 py-1 text-[11px] font-semibold text-primary hover:bg-secondary"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                TLS 1.3 &amp; LGPD Verificado
+              </Link>
+            </div>
           </div>
 
           <div>
             <h3 className="font-sans mb-3 text-xs font-bold uppercase tracking-wider text-foreground">
-              Para o RH
+              Para o RH &amp; Empresa
             </h3>
             <ul className="space-y-2.5 text-xs text-muted-foreground">
               <li>
@@ -35,12 +45,17 @@ const Footer = () => {
                   Saúde Mental &amp; NR-1
                 </a>
               </li>
+              <li>
+                <Link to="/guia-educacao-corporativa" className="hover:text-primary">
+                  Guia Corporativo para RH
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-sans mb-3 text-xs font-bold uppercase tracking-wider text-foreground">
-              Para Você
+              Para Colaboradores
             </h3>
             <ul className="space-y-2.5 text-xs text-muted-foreground">
               <li>
@@ -54,8 +69,8 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <a href="/#modelo-custo-zero" className="hover:text-primary">
-                  Por que é 100% Gratuito?
+                <a href="/#perguntas-frequentes" className="hover:text-primary">
+                  Perguntas Frequentes
                 </a>
               </li>
             </ul>
@@ -63,17 +78,23 @@ const Footer = () => {
 
           <div>
             <h3 className="font-sans mb-3 text-xs font-bold uppercase tracking-wider text-foreground">
-              Transparência &amp; Contato
+              Segurança, LGPD &amp; Contato
             </h3>
             <ul className="space-y-2.5 text-xs text-muted-foreground">
               <li>
-                <Link to="/termos-e-condicoes" className="hover:text-primary">
-                  Termos de Uso
+                <Link to="/seguranca" className="font-semibold text-foreground hover:text-primary inline-flex items-center gap-1">
+                  <Lock className="h-3 w-3 text-primary" />
+                  Segurança &amp; Compliance TI
                 </Link>
               </li>
               <li>
                 <Link to="/politica-de-privacidade" className="hover:text-primary">
-                  Privacidade &amp; Sigilo LGPD
+                  Política de Privacidade (LGPD)
+                </Link>
+              </li>
+              <li>
+                <Link to="/termos-e-condicoes" className="hover:text-primary">
+                  Termos e Condições de Uso
                 </Link>
               </li>
               <li>
@@ -83,15 +104,16 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="font-semibold text-primary hover:underline"
                 >
-                  WhatsApp: (11) 95584-2951
+                  WhatsApp Oficial: (11) 95584-2951
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 border-t pt-6 text-center text-xs text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} TalentPass • CNPJ 60.806.192/0001-50</p>
+        <div className="mt-10 border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} TalentPass • Mantido por Finhouse (CNPJ 60.806.192/0001-50)</p>
+          <p>Ambiente criptografado HTTPS/TLS 1.3 • Conformidade LGPD (Lei nº 13.709/2018)</p>
         </div>
       </div>
     </footer>

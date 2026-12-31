@@ -69,7 +69,7 @@ export const courses: Course[] = [
     category: "Vendas e Marketing",
     duration: "7 min",
     description: "Domine as principais técnicas de fechamento que aumentam sua taxa de conversão.",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    videoUrl: "/media/talentpass-rh-para-rh.mp4",
     image: vendasImg,
     content: `
       **Técnicas principais:**
@@ -89,7 +89,7 @@ export const courses: Course[] = [
     category: "Vendas e Marketing",
     duration: "6 min",
     description: "Aprenda os fundamentos de SEO para melhorar o ranqueamento do seu site no Google.",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    videoUrl: "/media/talentpass-rh-para-rh.mp4",
     image: "https://tpwafkhuetbrdlykyegy.supabase.co/storage/v1/object/public/course-images/course-marketing.webp",
     content: `
       **Fundamentos de SEO:**
@@ -113,7 +113,7 @@ export const courses: Course[] = [
     category: "Automação com IA",
     duration: "6 min",
     description: "Aprenda a usar ChatGPT para automatizar tarefas do dia a dia e aumentar sua produtividade.",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    videoUrl: "/media/talentpass-rh-para-rh.mp4",
     image: tiImg,
     content: `
       **Casos de uso práticos:**
@@ -138,8 +138,7 @@ export const courses: Course[] = [
     duration: "7 min",
     description:
       "Descubra como ferramentas de IA podem automatizar suas campanhas de marketing e gerar melhores resultados.",
-    videoUrl:
-      "https://grdoyz4c9f0i.objectstorage.sa-saopaulo-1.oci.customer-oci.com/n/grdoyz4c9f0i/b/videos-TalentPass/o/Automacao_de_mkt_iaAutomacao_de_mkt_ia.mp4",
+    videoUrl: "/media/talentpass-rh-para-rh.mp4",
     image: "https://tpwafkhuetbrdlykyegy.supabase.co/storage/v1/object/public/course-images/course-marketing.webp",
     content: `
       **Ferramentas de IA para marketing:**
@@ -168,7 +167,7 @@ export const courses: Course[] = [
     duration: "5 min",
     description:
       "Aprenda técnicas práticas para se comunicar de forma clara e objetiva em qualquer situação profissional.",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    videoUrl: "/media/talentpass-rh-para-rh.mp4",
     image: comunicacaoImg,
     content: `
       **Pontos-chave:**
@@ -188,7 +187,7 @@ export const courses: Course[] = [
     category: "Gestão, Liderança e Comunicação",
     duration: "6 min",
     description: "Métodos práticos para organizar seu dia e aumentar sua produtividade.",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    videoUrl: "/media/talentpass-rh-para-rh.mp4",
     image: gestaoImg,
     content: `
       **Técnica Pomodoro:**

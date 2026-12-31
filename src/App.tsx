@@ -21,6 +21,7 @@ import SignupEmployee from "./pages/SignupEmployee";
 import ProtectedRoute from "./components/ProtectedRoute";
 import TermsConditions from "./pages/TermsConditions";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import SecurityTrust from "./pages/SecurityTrust";
 import CorporateEducationGuide from "./pages/CorporateEducationGuide";
 import { ScrollToTop } from "@/components/ScrollToTop";
 
@@ -74,6 +75,7 @@ const App = () => (
           <Route path="/resetpassword" element={<ResetPassword />} />
           <Route path="/termos-e-condicoes" element={<TermsConditions />} />
           <Route path="/politica-de-privacidade" element={<PrivacyPolicy />} />
+          <Route path="/seguranca" element={<SecurityTrust />} />
           <Route path="/guia-educacao-corporativa" element={<CorporateEducationGuide />} />
           <Route path="/signupemployee" element={<SignupEmployee />} />
           <Route path="/curso/:id" element={<PublicCourse />} />

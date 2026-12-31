@@ -1,189 +1,149 @@
+import { Link } from "react-router-dom";
 import LegalPageLayout from "@/components/LegalPageLayout";
+import SeoHead from "@/components/SeoHead";
 
 const PrivacyPolicy = () => {
   return (
-    <LegalPageLayout title="Política de Privacidade" lastUpdated="17 de outubro de 2025">
-      {/* 1. Introdução */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">1. Introdução</h2>
-        <p className="mb-4">
-          A <strong>TalentPass</strong>, plataforma de educação corporativa desenvolvida e mantida
-          pela <strong>Finhouse</strong> (CNPJ 60.806.192/0001-50), está comprometida em proteger a
-          privacidade e os dados pessoais de seus usuários. Esta Política de Privacidade descreve
-          como coletamos, utilizamos, armazenamos e protegemos suas informações pessoais em
-          conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018)</strong>.
-        </p>
-      </section>
+    <>
+      <SeoHead
+        title="Política de Privacidade & Sigilo LGPD | TalentPass"
+        description="Política de Privacidade e Proteção de Dados (LGPD - Lei nº 13.709/2018) do TalentPass. Garantia técnica e jurídica de sigilo financeiro individual perante o empregador (Finhouse CNPJ 60.806.192/0001-50)."
+        canonicalPath="/politica-de-privacidade"
+      />
+      <LegalPageLayout
+        title="Política de Privacidade & Proteção de Dados (LGPD)"
+        lastUpdated="31 de dezembro de 2026"
+      >
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">1. Compromisso de Privacidade e Sigilo</h2>
+          <p className="mb-4">
+            A <strong>TalentPass</strong>, plataforma corporativa de saúde financeira, educação previdenciária e
+            conformidade psicossocial (NR-1), desenvolvida e mantida pela <strong>Finhouse</strong> (CNPJ{" "}
+            <strong>60.806.192/0001-50</strong>), trata a privacidade e o sigilo individual como pilares inegociáveis.
+            Esta Política descreve de forma transparente como coletamos, utilizamos, isolamos e protegemos dados
+            pessoais em estrita conformidade com a{" "}
+            <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong>.
+          </p>
+        </section>
 
-      {/* 2. Dados Coletados */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">2. Dados Coletados</h2>
-        <p className="mb-4">Coletamos os seguintes tipos de informações:</p>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">2. Dados Coletados e Minimização</h2>
+          <p className="mb-4">Seguimos o princípio da necessidade e minimização de dados da LGPD:</p>
+          <h3 className="mb-3 text-xl font-semibold">2.1 Dados Cadastrais Fornecidos pelo Usuário</h3>
+          <ul className="mb-4 list-disc space-y-2 pl-6">
+            <li>Nome e endereço de e-mail (corporativo ou pessoal, conforme modalidade de convite);</li>
+            <li>Vínculo organizacional (empresa empregadora parceira, para liberação gratuita do benefício);</li>
+            <li>Telefone/WhatsApp opcional, apenas quando o usuário solicita atendimento consultivo individual;</li>
+            <li>Progresso nas trilhas educativas, checklists e simulações salvas voluntariamente pelo titular.</li>
+          </ul>
+          <h3 className="mb-3 text-xl font-semibold">2.2 Dados Técnicos de Segurança</h3>
+          <ul className="mb-4 list-disc space-y-2 pl-6">
+            <li>Registros de acesso (Marco Civil da Internet — Lei nº 12.965/2014): data, hora e IP criptografado;</li>
+            <li>Métricas técnicas anônimas de desempenho e estabilidade da aplicação web.</li>
+          </ul>
+        </section>
 
-        <h3 className="mb-3 text-xl font-semibold">2.1 Informações Fornecidas por Você</h3>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li>Nome completo</li>
-          <li>Endereço de e-mail corporativo</li>
-          <li>Informações profissionais (cargo, departamento)</li>
-          <li>Dados de progresso e desempenho nos cursos</li>
-          <li>Preferências de aprendizado</li>
-        </ul>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">
+            3. Barreira de Sigilo entre Colaborador e Empresa Empregadora (RH)
+          </h2>
+          <p className="mb-4">
+            <strong>A empresa empregadora (RH ou lideranças) NÃO tem acesso aos dados financeiros individuais</strong>,
+            respostas de diagnóstico, simulações previdenciárias, dívidas, patrimônio ou solicitações de atendimento de
+            nenhum colaborador.
+          </p>
+          <ul className="mb-4 list-disc space-y-2 pl-6">
+            <li>
+              <strong>Isolamento Técnico (Row-Level Security):</strong> Os dados individuais de planejamento são
+              isolados no banco de dados por políticas criptográficas vinculadas exclusivamente ao identificador do
+              titular.
+            </li>
+            <li>
+              <strong>Relatórios Institucionalmente Anonimizados:</strong> O RH visualiza somente indicadores
+              estatísticos agregados de engajamento e o Dossiê institucional de evidências para a NR-1 e Lei
+              14.831/2024.
+            </li>
+          </ul>
+        </section>
 
-        <h3 className="mb-3 text-xl font-semibold">2.2 Informações Coletadas Automaticamente</h3>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li>Endereço IP e localização geográfica aproximada</li>
-          <li>Tipo de navegador e dispositivo</li>
-          <li>Páginas visitadas e tempo de navegação</li>
-          <li>Interações com o conteúdo da plataforma</li>
-          <li>Cookies e tecnologias similares</li>
-        </ul>
-      </section>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">4. Bases Legais e Finalidades (Art. 7º da LGPD)</h2>
+          <ul className="mb-4 list-disc space-y-2 pl-6">
+            <li>
+              <strong>Execução de contrato / procedimentos preliminares:</strong> Disponibilizar acesso gratuito ao
+              portal do colaborador, simuladores, trilhas didáticas e painel do RH;
+            </li>
+            <li>
+              <strong>Consentimento livre e específico:</strong> Quando o titular solicita voluntariamente contato com
+              especialista financeiro ou previdenciário;
+            </li>
+            <li>
+              <strong>Prevenção à fraude e segurança (Art. 7º, IX e Art. 11, II, g):</strong> Proteger contas contra
+              acessos indevidos e garantir integridade da plataforma;
+            </li>
+            <li>
+              <strong>Cumprimento de obrigação legal ou regulatória:</strong> Guarda de registros exigidos pelo Marco
+              Civil da Internet e normas aplicáveis.
+            </li>
+          </ul>
+        </section>
 
-      {/* 3. Base Legal e Finalidade */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">
-          3. Base Legal e Finalidade do Tratamento
-        </h2>
-        <p className="mb-4">Tratamos seus dados pessoais com base nas seguintes hipóteses legais:</p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li><strong>Execução de contrato:</strong> Para fornecer acesso à plataforma e serviços contratados</li>
-          <li><strong>Cumprimento de obrigação legal:</strong> Para atender requisitos fiscais, trabalhistas e regulatórios</li>
-          <li><strong>Legítimo interesse:</strong> Para aprimorar serviços, garantir segurança e personalizar a experiência</li>
-          <li><strong>Consentimento:</strong> Para envio de comunicações institucionais e de marketing</li>
-        </ul>
-      </section>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">5. Compartilhamento Restrito e Operadores</h2>
+          <p className="mb-4">
+            A TalentPass <strong>jamais vende, aluga ou comercializa dados pessoais</strong>. O tratamento conta apenas
+            com infraestrutura tecnológica certificada:
+          </p>
+          <ul className="mb-4 list-disc space-y-2 pl-6">
+            <li>
+              <strong>Infraestrutura de Nuvem e Banco de Dados:</strong> Vercel Inc. (hospedagem Edge com TLS 1.3) e
+              Supabase Inc. (banco de dados PostgreSQL criptografado em repouso com AES-256);
+            </li>
+            <li>
+              <strong>Autoridades públicas:</strong> Exclusivamente mediante requisição legal ou ordem judicial válida.
+            </li>
+          </ul>
+        </section>
 
-      {/* 4. Uso dos Dados */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">4. Uso dos Dados</h2>
-        <p className="mb-4">Utilizamos seus dados para:</p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li>Fornecer, operar e manter a plataforma de educação corporativa</li>
-          <li>Personalizar a experiência de aprendizado e sugerir conteúdos relevantes</li>
-          <li>Acompanhar desempenho e gerar relatórios de progresso</li>
-          <li>Enviar comunicações sobre novos cursos e atualizações</li>
-          <li>Processar pagamentos e gerenciar assinaturas</li>
-          <li>Melhorar continuamente a qualidade dos serviços</li>
-          <li>Prevenir fraudes e garantir segurança</li>
-          <li>Cumprir obrigações legais</li>
-        </ul>
-      </section>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">6. Segurança da Informação</h2>
+          <p className="mb-4">
+            Aplicamos controles rigorosos detalhados em nossa{" "}
+            <Link to="/seguranca" className="font-semibold text-primary underline">
+              Central de Segurança &amp; Compliance TI
+            </Link>
+            , incluindo HTTPS/TLS 1.3 estrito com HSTS Preload, Content-Security-Policy (CSP), proteção contra XSS e
+            clickjacking, criptografia AES-256 e controle de acesso baseado em papéis (RBAC + RLS).
+          </p>
+        </section>
 
-      {/* 5. Compartilhamento */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">5. Compartilhamento de Dados</h2>
-        <p className="mb-4">
-          Podemos compartilhar seus dados pessoais nas seguintes situações:
-        </p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li><strong>Sua empresa:</strong> compartilhamento de relatórios de desempenho com administradores corporativos</li>
-          <li><strong>Provedores de tecnologia:</strong> como Supabase (banco de dados e autenticação)</li>
-          <li><strong>Gateways de pagamento:</strong> para processar transações de forma segura (ex: Eduzz, Stripe)</li>
-          <li><strong>Autoridades legais:</strong> quando requerido por lei ou decisão judicial</li>
-        </ul>
-        <p className="mb-4">
-          A TalentPass não vende, aluga ou comercializa dados pessoais sob nenhuma circunstância.
-        </p>
-      </section>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">7. Direitos do Titular de Dados (Art. 18 da LGPD)</h2>
+          <p className="mb-4">A qualquer momento, você pode solicitar gratuitamente:</p>
+          <ul className="mb-4 list-disc space-y-2 pl-6">
+            <li>Confirmação da existência de tratamento e acesso integral aos seus dados;</li>
+            <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+            <li>Anonimização, bloqueio ou eliminação definitiva de sua conta e dados pessoais;</li>
+            <li>Portabilidade e revogação de consentimento a qualquer tempo.</li>
+          </ul>
+        </section>
 
-      {/* 6. Cookies */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">6. Cookies e Tecnologias Similares</h2>
-        <p className="mb-4">
-          Utilizamos cookies para melhorar sua experiência. Os principais tipos são:
-        </p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li><strong>Essenciais:</strong> Necessários para funcionamento do site</li>
-          <li><strong>De desempenho:</strong> Para análise de uso e métricas de navegação</li>
-          <li><strong>De funcionalidade:</strong> Para lembrar preferências e configurações</li>
-        </ul>
-        <p className="mb-4">
-          Você pode desativar cookies nas configurações do navegador, mas isso pode afetar certas funcionalidades.
-        </p>
-      </section>
-
-      {/* 7. Segurança */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">7. Segurança dos Dados</h2>
-        <p className="mb-4">
-          Adotamos medidas técnicas e organizacionais adequadas para proteger seus dados, incluindo:
-        </p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li>Criptografia de dados em trânsito e repouso</li>
-          <li>Controle de acesso baseado em papéis e autenticação segura</li>
-          <li>Monitoramento contínuo e auditorias periódicas</li>
-          <li>Treinamento interno em proteção de dados</li>
-        </ul>
-      </section>
-
-      {/* 8. Retenção */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">8. Retenção de Dados</h2>
-        <p className="mb-4">
-          Os dados são mantidos apenas pelo tempo necessário para cumprir as finalidades desta
-          política ou conforme exigido por obrigações legais e contratuais.
-        </p>
-      </section>
-
-      {/* 9. Direitos LGPD */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">9. Seus Direitos (LGPD)</h2>
-        <p className="mb-4">
-          Em conformidade com a LGPD, você pode exercer os seguintes direitos:
-        </p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li>Acessar e confirmar a existência de tratamento de dados</li>
-          <li>Solicitar correção ou atualização de informações</li>
-          <li>Solicitar exclusão, bloqueio ou anonimização de dados</li>
-          <li>Solicitar portabilidade a outro fornecedor</li>
-          <li>Revogar consentimento previamente concedido</li>
-        </ul>
-        <p className="mb-4">
-          Para exercer seus direitos, entre em contato pelo WhatsApp{" "}
-          <strong>(11) 95584-2951</strong>.
-        </p>
-      </section>
-
-      {/* 10. Transferência Internacional */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">10. Transferência Internacional de Dados</h2>
-        <p className="mb-4">
-          Alguns dados podem ser processados fora do Brasil, em provedores de nuvem certificados.
-          Garantimos a aplicação de medidas adequadas de proteção, conforme previsto na LGPD.
-        </p>
-      </section>
-
-      {/* 11. Menores */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">11. Menores de Idade</h2>
-        <p className="mb-4">
-          A TalentPass é destinada a profissionais e empresas. Não coletamos intencionalmente dados
-          de menores de 18 anos sem consentimento de seus responsáveis legais.
-        </p>
-      </section>
-
-      {/* 12. Alterações */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">12. Alterações desta Política</h2>
-        <p className="mb-4">
-          Esta Política de Privacidade pode ser atualizada periodicamente. Alterações relevantes
-          serão comunicadas e a data de atualização será revisada no topo desta página.
-        </p>
-      </section>
-
-      {/* 13. Contato */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">13. Contato e Encarregado de Dados</h2>
-        <p className="mb-4">
-          Para dúvidas, solicitações ou exercício de direitos de titular, entre em contato:
-        </p>
-        <ul className="list-none space-y-2">
-          <li><strong>Empresa responsável:</strong> Finhouse – CNPJ 60.806.192/0001-50</li>
-          <li><strong>Marca:</strong> TalentPass</li>
-          <li><strong>WhatsApp:</strong> (11) 95584-2951</li>
-        </ul>
-      </section>
-    </LegalPageLayout>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">8. Controladora e Canal do Encarregado (DPO)</h2>
+          <ul className="list-none space-y-2">
+            <li>
+              <strong>Controladora:</strong> Finhouse — CNPJ 60.806.192/0001-50
+            </li>
+            <li>
+              <strong>Plataforma:</strong> TalentPass (<code>https://talentpass.com.br</code>)
+            </li>
+            <li>
+              <strong>Canal Oficial LGPD / DPO:</strong> WhatsApp Corporativo (11) 95584-2951
+            </li>
+          </ul>
+        </section>
+      </LegalPageLayout>
+    </>
   );
 };
 

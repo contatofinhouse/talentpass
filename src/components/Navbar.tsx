@@ -103,6 +103,14 @@ const Navbar = () => {
           </button>
           <button
             type="button"
+            id="nav-link-seguranca"
+            onClick={() => go("/seguranca")}
+            className="font-medium text-muted-foreground transition-colors hover:text-primary"
+          >
+            Segurança
+          </button>
+          <button
+            type="button"
             id="nav-link-demo"
             onClick={() => go("/demo")}
             className="font-semibold text-primary transition-colors hover:text-accent"
@@ -182,6 +190,13 @@ const Navbar = () => {
               className="rounded-xl px-3 py-2.5 text-left font-medium hover:bg-secondary"
             >
               Por que o custo é R$ 0?
+            </button>
+            <button
+              type="button"
+              onClick={() => go("/seguranca")}
+              className="rounded-xl px-3 py-2.5 text-left font-medium hover:bg-secondary"
+            >
+              Segurança da Informação &amp; LGPD
             </button>
             <button
               type="button"

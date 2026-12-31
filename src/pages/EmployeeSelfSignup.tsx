@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase";
+import SeoHead from "@/components/SeoHead";
 
 const EmployeeSelfSignup = () => {
   const navigate = useNavigate();
@@ -84,6 +85,11 @@ const EmployeeSelfSignup = () => {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center py-10 px-4">
+      <SeoHead
+        title="Ativar Benefício Gratuito de Saúde Financeira | TalentPass"
+        description="Ative gratuitamente seu plano individual e 100% sigiloso (LGPD) de planejamento financeiro e educação previdenciária pelo TalentPass."
+        canonicalPath="/cadastro-colaborador"
+      />
       <div className="w-full max-w-md rounded-3xl border bg-card p-6 sm:p-8 shadow-sm space-y-6">
         <div className="space-y-2">
           <button

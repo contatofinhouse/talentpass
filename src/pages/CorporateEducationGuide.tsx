@@ -1,4 +1,5 @@
 import LegalPageLayout from "@/components/LegalPageLayout";
+import SeoHead from "@/components/SeoHead";
 import { Book, Target, TrendingUp, Users, Zap, CheckCircle, Clock, BarChart } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,14 @@ import { Link } from "react-router-dom";
 
 const CorporateEducationGuide = () => {
   return (
-    <LegalPageLayout title="Guia Completo: Como Escolher uma Plataforma de Educação Corporativa">
+    <>
+      <SeoHead
+        title="Guia de Educação Corporativa, Saúde Financeira & Retenção para RH | TalentPass"
+        description="Guia estratégico para líderes de Recursos Humanos: como programas de saúde financeira, previdência e educação corporativa elevam produtividade, reduzem turnover e apoiam a NR-1."
+        canonicalPath="/guia-educacao-corporativa"
+        ogType="article"
+      />
+      <LegalPageLayout title="Guia Completo: Como Escolher uma Plataforma de Educação Corporativa">
       <section className="mb-12">
         <p className="mb-6 text-lg text-muted-foreground">
           A educação corporativa moderna exige soluções que acompanhem o ritmo acelerado dos negócios.
@@ -382,7 +390,8 @@ const CorporateEducationGuide = () => {
           simplicidade, relevância e resultados mensuráveis.
         </p>
       </section>
-    </LegalPageLayout>
+      </LegalPageLayout>
+    </>
   );
 };
 

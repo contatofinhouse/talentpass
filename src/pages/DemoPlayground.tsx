@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import BrandLogo from "@/components/BrandLogo";
 import EmployeeDashboard from "@/pages/EmployeeDashboard";
 import ManagerDashboard from "@/pages/ManagerDashboard";
+import SeoHead from "@/components/SeoHead";
 
 type DemoTab = "employee" | "previdencia" | "hr";
 
@@ -14,6 +15,11 @@ const DemoPlayground = () => {
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-background pb-16">
+      <SeoHead
+        title="Demonstração Interativa do App & Painel RH NR-1 | TalentPass"
+        description="Experimente na prática a jornada do colaborador (guias didáticos, juros compostos e previdência PGBL/VGBL) e o painel do RH com dossiê de riscos psicossociais NR-1."
+        canonicalPath="/demo"
+      />
       <header className="no-print sticky top-0 z-50 w-full border-b border-border/70 bg-background/95 backdrop-blur-md">
         <div className="container mx-auto py-2.5 space-y-2.5">
           {/* Linha superior ultra-compacta: sem quebra de linha nem overflow horizontal em telas 320px+ */}

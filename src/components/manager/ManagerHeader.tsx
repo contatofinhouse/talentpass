@@ -30,7 +30,7 @@ export const ManagerHeader = ({
       ? "Olá! Gostaria de gerenciar meu Plano Teams na plataforma de educação com IA. \nPreciso de ajuda para ajustar colaboradores, fazer upgrade ou tirar dúvidas sobre meu plano atual."
       : "Olá! Quero ativar o plano Teams na plataforma de educação com IA. \nVi que o Plano Teams é R$49/mês até 40 funcionários e R$0,99 por funcionário adicional. \nGostaria de incluir minha equipe e garantir acesso imediato.";
     
-    window.open(`https://wa.me/5511955842951?text=${encodeURIComponent(message)}`, "_blank");
+    window.open(`https://wa.me/5511955842951?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   return (

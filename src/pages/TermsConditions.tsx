@@ -1,170 +1,100 @@
+import { Link } from "react-router-dom";
 import LegalPageLayout from "@/components/LegalPageLayout";
+import SeoHead from "@/components/SeoHead";
 
 const TermsConditions = () => {
   return (
-    <LegalPageLayout title="Termos e Condições de Uso" lastUpdated="17 de outubro de 2025">
-      {/* 1. Aceitação */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">1. Aceitação dos Termos</h2>
-        <p className="mb-4">
-          Ao acessar e usar a plataforma <strong>TalentPass</strong>, você concorda em cumprir e
-          estar vinculado a estes Termos e Condições de Uso. Se não concordar com qualquer parte,
-          você não deve utilizar nossos serviços.
-        </p>
-        <p className="mb-4">
-          Estes termos aplicam-se a todos os visitantes, usuários e organizações que acessam ou usam
-          o serviço.
-        </p>
-      </section>
+    <>
+      <SeoHead
+        title="Termos e Condições de Uso | TalentPass"
+        description="Termos e Condições de Uso da plataforma corporativa TalentPass (Finhouse CNPJ 60.806.192/0001-50): saúde financeira, educação previdenciária e conformidade NR-1 a custo zero para o RH."
+        canonicalPath="/termos-e-condicoes"
+      />
+      <LegalPageLayout title="Termos e Condições de Uso" lastUpdated="31 de dezembro de 2026">
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">1. Identificação e Aceitação</h2>
+          <p className="mb-4">
+            Bem-vindo(a) ao <strong>TalentPass</strong> (<code>https://talentpass.com.br</code>), plataforma
+            corporativa B2B desenvolvida e operada por <strong>Finhouse</strong>, pessoa jurídica inscrita no{" "}
+            <strong>CNPJ sob o nº 60.806.192/0001-50</strong>. Ao acessar ou utilizar a plataforma como gestor(a) de
+            Recursos Humanos ou colaborador(a), você declara ter lido e concordado com estes Termos e com nossa{" "}
+            <Link to="/politica-de-privacidade" className="font-semibold text-primary underline">
+              Política de Privacidade (LGPD)
+            </Link>
+            .
+          </p>
+        </section>
 
-      {/* 2. Sobre o TalentPass / Razão social */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">2. Sobre o TalentPass</h2>
-        <p className="mb-4">
-          <strong>TalentPass</strong> é uma plataforma de educação corporativa baseada em
-          microlearning, desenvolvida e mantida por <strong>Finhouse</strong>, inscrita no{" "}
-          <strong>CNPJ 60.806.192/0001-50</strong>.
-        </p>
-        <p className="mb-4">
-          Oferecemos conteúdo educacional interativo e personalizado para desenvolvimento
-          profissional por meio de uma plataforma web moderna e acessível.
-        </p>
-      </section>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">2. Objeto da Plataforma e Modelo Custo Zero para Empresas</h2>
+          <p className="mb-4">
+            O TalentPass disponibiliza às empresas parceiras e seus colaboradores:
+          </p>
+          <ul className="mb-4 list-disc space-y-2 pl-6">
+            <li>
+              <strong>Para Colaboradores:</strong> Guias práticos e didáticos de saúde financeira, simuladores
+              educacionais de juros compostos e previdência privada (PGBL/VGBL), além de canal opcional e sigiloso para
+              orientação especializada;
+            </li>
+            <li>
+              <strong>Para o RH / Empresa:</strong> Portal de ativação gratuita, acompanhamento estatístico agregado e
+              emissão de documentação institucional de apoio à gestão de riscos psicossociais (NR-1 e Lei 14.831/2024).
+            </li>
+          </ul>
+          <p className="mb-4">
+            A implantação e o uso da plataforma digital pelo departamento de Recursos Humanos possuem{" "}
+            <strong>custo R$ 0 (isento de mensalidade ou taxa por colaborador)</strong>. Eventual contratação de
+            produtos financeiros ou previdenciários por colaboradores é 100% opcional, individual e regida por contrato
+            próprio junto às instituições financeiras/seguradoras devidamente autorizadas pelos órgãos reguladores
+            (BACEN, CVM, SUSEP).
+          </p>
+        </section>
 
-      {/* 3. Cadastro e Conta */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">3. Cadastro e Conta de Usuário</h2>
-        <p className="mb-4">
-          Para acessar determinadas funcionalidades, você poderá precisar criar uma conta. Ao criar
-          uma conta, você concorda em:
-        </p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li>Fornecer informações verdadeiras, precisas, atuais e completas;</li>
-          <li>Manter e atualizar prontamente suas informações de registro;</li>
-          <li>Manter a segurança e confidencialidade de sua senha;</li>
-          <li>Notificar-nos imediatamente sobre qualquer uso não autorizado;</li>
-          <li>Ser responsável por todas as atividades realizadas sob sua conta.</li>
-        </ul>
-      </section>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">3. Caráter Educacional das Simulações</h2>
+          <p className="mb-4">
+            Os conteúdos, calculadoras, comparativos e guias disponibilizados no aplicativo possuem caráter
+            estritamente <strong>educacional e informativo</strong>, não configurando promessa de rentabilidade futura.
+            Decisões financeiras ou previdenciárias devem sempre considerar o perfil individual de cada titular.
+          </p>
+        </section>
 
-      {/* 4. Planos e Pagamentos */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">4. Planos e Pagamentos</h2>
-        <p className="mb-4">
-          A TalentPass oferece diferentes planos de assinatura para empresas e organizações, que
-          podem incluir períodos de teste, modalidades mensais ou anuais e recursos adicionais.
-        </p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li>Os preços podem ser alterados com aviso prévio de 30 (trinta) dias;</li>
-          <li>As cobranças são processadas de acordo com o plano escolhido (mensal ou anual);</li>
-          <li>Não há reembolso de períodos já pagos, exceto quando exigido por lei;</li>
-          <li>
-            O cancelamento pode ser solicitado a qualquer momento e terá efeito ao final do ciclo de
-            cobrança vigente.
-          </li>
-        </ul>
-        <p className="mb-4">
-          Pagamentos podem ser processados por parceiros de pagamento seguros (por exemplo, Eduzz,
-          Stripe ou equivalentes).
-        </p>
-      </section>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">4. Segurança da Conta e Uso Aceitável</h2>
+          <ul className="mb-4 list-disc space-y-2 pl-6">
+            <li>O usuário compromete-se a fornecer dados verídicos e manter o sigilo de suas credenciais de acesso;</li>
+            <li>
+              É vedado tentar contornar controles de autenticação, realizar engenharia reversa, varreduras abusivas ou
+              utilizar a plataforma para fins ilícitos;
+            </li>
+            <li>
+              Diretrizes técnicas de segurança e divulgação responsável (RFC 9116) estão publicadas em{" "}
+              <Link to="/seguranca" className="font-semibold text-primary underline">
+                talentpass.com.br/seguranca
+              </Link>
+              .
+            </li>
+          </ul>
+        </section>
 
-      {/* 5. Uso Aceitável */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">5. Uso Aceitável</h2>
-        <p className="mb-4">Você concorda em NÃO:</p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li>Usar a plataforma para qualquer finalidade ilegal ou não autorizada;</li>
-          <li>Violar quaisquer leis aplicáveis em sua jurisdição;</li>
-          <li>Transmitir material ilegal, ofensivo, difamatório ou prejudicial;</li>
-          <li>Tentar obter acesso não autorizado a sistemas ou redes da plataforma;</li>
-          <li>Interferir ou interromper o serviço ou servidores;</li>
-          <li>Reproduzir, duplicar, copiar, vender ou explorar o serviço sem permissão.</li>
-        </ul>
-      </section>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">5. Propriedade Intelectual</h2>
+          <p className="mb-4">
+            Todos os textos, simuladores, marcas, identidade visual, códigos-fonte e materiais audiovisuais do
+            TalentPass são protegidos pela legislação brasileira de Propriedade Intelectual (Lei nº 9.609/98 e Lei nº
+            9.610/98), sendo titularidade da Finhouse.
+          </p>
+        </section>
 
-      {/* 6. Propriedade Intelectual */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">6. Propriedade Intelectual</h2>
-        <p className="mb-4">
-          Todo o conteúdo presente na plataforma TalentPass — incluindo textos, gráficos, logotipos,
-          ícones, imagens, vídeos, áudios e software — é de propriedade da Finhouse e/ou de seus
-          parceiros, protegido pelas leis brasileiras e internacionais de direitos autorais.
-        </p>
-        <p className="mb-4">
-          É concedida a você uma licença limitada, não exclusiva e intransferível para acessar e usar
-          o conteúdo educacional para fins de desenvolvimento profissional pessoal ou corporativo.
-        </p>
-      </section>
-
-      {/* 7. Privacidade e Proteção de Dados (LGPD) */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">7. Privacidade e Proteção de Dados (LGPD)</h2>
-        <p className="mb-4">
-          A Finhouse observa a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). As informações
-          fornecidas pelos usuários são tratadas com confidencialidade e utilizadas apenas para
-          autenticação, comunicação e melhoria dos serviços, conforme descrito em nossa Política de
-          Privacidade.
-        </p>
-      </section>
-
-      {/* 8. Limitação de Responsabilidade */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">8. Limitação de Responsabilidade</h2>
-        <p className="mb-4">A TalentPass não se responsabiliza por:</p>
-        <ul className="mb-4 list-disc space-y-2 pl-6">
-          <li>Danos indiretos, incidentais, especiais ou consequenciais;</li>
-          <li>Perda de lucros, receita, dados ou uso;</li>
-          <li>Interrupções, falhas técnicas ou erros no serviço;</li>
-          <li>Ações de terceiros ou conteúdo de terceiros.</li>
-        </ul>
-        <p className="mb-4">
-          O serviço é fornecido “no estado em que se encontra” e “conforme disponível”, sem garantias
-          de qualquer tipo.
-        </p>
-      </section>
-
-      {/* 9. Modificações dos Termos */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">9. Modificações destes Termos</h2>
-        <p className="mb-4">
-          Reservamo-nos o direito de modificar ou substituir estes Termos a qualquer momento. Em caso
-          de alteração material, envidaremos esforços razoáveis para fornecer aviso com antecedência
-          mínima de 30 (trinta) dias.
-        </p>
-        <p className="mb-4">
-          O uso continuado da plataforma após quaisquer alterações constitui aceitação dos termos
-          modificados.
-        </p>
-      </section>
-
-      {/* 10. Lei Aplicável e Foro */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">10. Lei Aplicável e Foro</h2>
-        <p className="mb-4">
-          Estes Termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da
-          Comarca de <strong>São Paulo/SP</strong>, com renúncia a qualquer outro, por mais
-          privilegiado que seja, para dirimir eventuais controvérsias.
-        </p>
-      </section>
-
-      {/* 11. Contato */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-2xl font-semibold">11. Contato</h2>
-        <p className="mb-4">Em caso de dúvidas sobre estes Termos e Condições, fale com a gente:</p>
-        <ul className="list-none space-y-2">
-          <li>
-            <strong>WhatsApp:</strong> (11) 95584-2951
-          </li>
-          <li>
-            <strong>Marca:</strong> TalentPass
-          </li>
-          <li>
-            <strong>Empresa responsável:</strong> Finhouse – CNPJ 60.806.192/0001-50
-          </li>
-        </ul>
-      </section>
-    </LegalPageLayout>
+        <section className="mb-8">
+          <h2 className="mb-4 text-2xl font-semibold">6. Legislação Aplicável e Foro</h2>
+          <p className="mb-4">
+            Estes Termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o Foro da Comarca de São
+            Paulo/SP para dirimir eventuais controvérsias, ressalvadas as disposições legais aplicáveis.
+          </p>
+        </section>
+      </LegalPageLayout>
+    </>
   );
 };
 

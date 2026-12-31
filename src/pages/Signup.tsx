@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { z } from "zod";
-import { Loader2, Check } from "lucide-react";
+import { Loader2, Check, ShieldCheck } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import SeoHead from "@/components/SeoHead";
 
 const signupSchema = z.object({
   companyName: z.string().trim().min(2, "Informe o nome da empresa").max(100),
@@ -76,6 +77,11 @@ const Signup = () => {
 
   return (
     <div className="min-h-screen bg-background py-10 px-4 flex items-center justify-center">
+      <SeoHead
+        title="Ativar Benefício Gratuito para o RH (R$ 0) | TalentPass"
+        description="Cadastre sua empresa gratuitamente no TalentPass em 2 minutos: saúde financeira, educação previdenciária e dossiê de riscos psicossociais NR-1 com sigilo LGPD."
+        canonicalPath="/signup"
+      />
       <div className="w-full max-w-lg rounded-3xl border bg-card p-6 sm:p-9 shadow-sm space-y-6">
         <div className="space-y-2">
           <div className="flex items-center justify-between">
@@ -106,6 +112,7 @@ const Signup = () => {
             </Label>
             <Input
               id="companyName"
+              autoComplete="organization"
               value={formData.companyName}
               onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
               placeholder="Ex: Aurora Cosméticos"
@@ -120,6 +127,7 @@ const Signup = () => {
             </Label>
             <Input
               id="managerName"
+              autoComplete="name"
               value={formData.managerName}
               onChange={(e) => setFormData({ ...formData, managerName: e.target.value })}
               placeholder="Seu nome completo"
@@ -136,6 +144,7 @@ const Signup = () => {
               <Input
                 id="email"
                 type="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="voce@empresa.com.br"
@@ -151,6 +160,7 @@ const Signup = () => {
               <Input
                 id="phone"
                 type="tel"
+                autoComplete="tel"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: formatPhone(e.target.value) })}
                 placeholder="(11) 99999-9999"
@@ -168,6 +178,7 @@ const Signup = () => {
             <Input
               id="password"
               type="password"
+              autoComplete="new-password"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               placeholder="Mínimo 6 caracteres"
@@ -197,7 +208,19 @@ const Signup = () => {
             )}
           </Button>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs">
+          <p className="text-[11px] leading-relaxed text-center text-muted-foreground">
+            Ao ativar, você concorda com os{" "}
+            <Link to="/termos-e-condicoes" className="underline hover:text-foreground">
+              Termos de Uso
+            </Link>{" "}
+            e a{" "}
+            <Link to="/politica-de-privacidade" className="underline hover:text-foreground">
+              Política de Privacidade (LGPD)
+            </Link>{" "}
+            da Finhouse (CNPJ 60.806.192/0001-50).
+          </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-xs">
             <button
               type="button"
               onClick={() => navigate("/cadastro-colaborador")}
@@ -212,6 +235,16 @@ const Signup = () => {
             >
               Já tenho conta • Entrar
             </button>
+          </div>
+
+          <div className="flex justify-center pt-1">
+            <Link
+              to="/seguranca"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Segurança da Informação &amp; Homologação TI / Firewall
+            </Link>
           </div>
         </form>
       </div>
