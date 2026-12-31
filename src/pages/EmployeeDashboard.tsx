@@ -10,9 +10,13 @@ import {
   Loader2,
   Shield,
   Wallet,
+  Sparkles,
+  HelpCircle,
 } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import PrevidenciaPlanner from "@/components/PrevidenciaPlanner";
+import FinancialGuideModal from "@/components/FinancialGuideModal";
+import MoneyTimeMachineCard from "@/components/MoneyTimeMachineCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,8 +43,11 @@ import {
   saveFinancialCheckup,
   submitProductLead,
 } from "@/data/financialProducts";
-import { FINANCIAL_WELLNESS_PILLS } from "@/data/financialPills";
-import { Course } from "@/data/courses";
+import {
+  DidacticFinancialPill,
+  FINANCIAL_PILL_CATEGORIES,
+  FINANCIAL_WELLNESS_PILLS,
+} from "@/data/financialPills";
 
 export type EmployeeSectionTab = "plan" | "previdencia" | "offers" | "guides";
 
@@ -82,7 +89,8 @@ const EmployeeDashboard = ({
   const [leadPhone, setLeadPhone] = useState<string>("");
   const [leadNotes, setLeadNotes] = useState<string>("");
   const [submittingLead, setSubmittingLead] = useState(false);
-  const [selectedPill, setSelectedPill] = useState<Course | null>(null);
+  const [selectedPill, setSelectedPill] = useState<DidacticFinancialPill | null>(null);
+  const [guideCategory, setGuideCategory] = useState<string>("Todos");
   const [completedPills, setCompletedPills] = useState<Record<string, boolean>>({
     "fin-2": true,
   });
@@ -121,6 +129,25 @@ const EmployeeDashboard = ({
       return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
     });
   }, [diagnostic.priorityCategories]);
+
+  const recommendedPill = useMemo(() => {
+    if (checkup.hasExpensiveDebt) return FINANCIAL_WELLNESS_PILLS[0]; // Rotativo
+    if (checkup.stressLevel >= 4) return FINANCIAL_WELLNESS_PILLS[4]; // Dinheiro & Ansiedade
+    if (!checkup.hasEmergencyFund) return FINANCIAL_WELLNESS_PILLS[2]; // Reserva
+    if (checkup.wantsRealEstate) return FINANCIAL_WELLNESS_PILLS[5]; // Imobiliário
+    if (checkup.hasDependentsUninsured) return FINANCIAL_WELLNESS_PILLS[7]; // Blindagem Familiar
+    return FINANCIAL_WELLNESS_PILLS[3]; // PGBL vs VGBL
+  }, [checkup]);
+
+  const filteredPills = useMemo(() => {
+    if (guideCategory === "Todos") return FINANCIAL_WELLNESS_PILLS;
+    return FINANCIAL_WELLNESS_PILLS.filter((p) => p.category === guideCategory);
+  }, [guideCategory]);
+
+  const completedCount = useMemo(
+    () => FINANCIAL_WELLNESS_PILLS.filter((p) => completedPills[p.id]).length,
+    [completedPills]
+  );
 
   // Cálculos aprofundados: Reserva de Emergência (meta = 6 meses de gastos essenciais = 6 * 50% da renda)
   const monthlyEssentials = Math.round(checkup.monthlyIncome * 0.5);
@@ -280,7 +307,7 @@ const EmployeeDashboard = ({
                 { id: "plan" as const, label: "Orçamento & Dívidas" },
                 { id: "previdencia" as const, label: "Previdência & IR" },
                 { id: "offers" as const, label: `Soluções (${orderedOffers.length})` },
-                { id: "guides" as const, label: "Guias 5 min" },
+                { id: "guides" as const, label: `Guias 5 min (${FINANCIAL_WELLNESS_PILLS.length})` },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -302,122 +329,159 @@ const EmployeeDashboard = ({
             {activeSection === "plan" && (
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 {/* Coluna Esquerda: Diagnóstico & Termômetro */}
-                <div className="lg:col-span-5 rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-5">
-                  <div className="space-y-1">
-                    <h2 className="font-display text-xl font-semibold">Raio-X Individual</h2>
-                    <p className="text-xs text-muted-foreground">
-                      Personalize seu momento para calibrar metas, reserva e soluções
-                    </p>
-                  </div>
-
-                  {/* Termômetro Neutro de Tranquilidade Financeira */}
-                  <div className="space-y-2">
-                    <div className="text-xs font-semibold text-foreground">
-                      Nível atual de tranquilidade financeira:
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-5">
+                    <div className="space-y-1">
+                      <h2 className="font-display text-xl font-semibold">Seu ponto de partida</h2>
+                      <p className="text-xs text-muted-foreground">
+                        Sem julgamentos — ajuste como está seu momento hoje para montarmos seu plano
+                      </p>
                     </div>
-                    <div className="grid grid-cols-5 gap-1">
-                      {PEACE_LEVELS.map((p) => {
-                        const active = checkup.stressLevel === p.level;
-                        return (
-                          <button
-                            key={p.level}
-                            type="button"
-                            onClick={() => setCheckup((prev) => ({ ...prev, stressLevel: p.level }))}
-                            className={`rounded-xl py-2 px-1 text-center text-[11px] font-semibold border transition-all truncate ${
-                              active
-                                ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                                : "bg-background text-muted-foreground hover:bg-secondary/60"
-                            }`}
-                          >
-                            {p.short}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <p className="text-xs text-primary font-medium">{currentPeace.desc}</p>
-                  </div>
 
-                  {/* Checklist Financeiro */}
-                  <div className="space-y-2">
-                    {[
-                      {
-                        id: "chk-debt",
-                        label: "Possuo parcelas ou juros altos no cartão / crédito pessoal",
-                        checked: checkup.hasExpensiveDebt,
-                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasExpensiveDebt: val })),
-                      },
-                      {
-                        id: "chk-reserve",
-                        label: "Já possuo reserva de emergência acima de 3 meses",
-                        checked: checkup.hasEmergencyFund,
-                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasEmergencyFund: val })),
-                      },
-                      {
-                        id: "chk-home",
-                        label: "Planejo financiar imóvel ou reduzir prestação atual",
-                        checked: checkup.wantsRealEstate,
-                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, wantsRealEstate: val })),
-                      },
-                      {
-                        id: "chk-dependents",
-                        label: "Tenho filhos ou dependentes sem seguro de vida/renda",
-                        checked: checkup.hasDependentsUninsured,
-                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasDependentsUninsured: val })),
-                      },
-                      {
-                        id: "chk-invest",
-                        label: "Já invisto mensalmente para previdência / longo prazo",
-                        checked: checkup.investsMonthly,
-                        toggle: (val: boolean) => setCheckup((p) => ({ ...p, investsMonthly: val })),
-                      },
-                    ].map((item) => (
-                      <button
-                        key={item.id}
-                        id={item.id}
-                        type="button"
-                        onClick={() => item.toggle(!item.checked)}
-                        className={`w-full flex items-center justify-between gap-3 rounded-2xl border p-3 text-left text-xs sm:text-sm transition-all ${
-                          item.checked
-                            ? "border-primary/40 bg-secondary/70 font-medium text-foreground"
-                            : "bg-background text-muted-foreground hover:bg-secondary/30"
-                        }`}
-                      >
-                        <span className="leading-snug">{item.label}</span>
-                        <span
-                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                    {/* Termômetro Neutro de Tranquilidade Financeira */}
+                    <div className="space-y-2">
+                      <div className="text-xs font-semibold text-foreground">
+                        Como está sua paz com o dinheiro hoje?
+                      </div>
+                      <div className="grid grid-cols-5 gap-1">
+                        {PEACE_LEVELS.map((p) => {
+                          const active = checkup.stressLevel === p.level;
+                          return (
+                            <button
+                              key={p.level}
+                              type="button"
+                              onClick={() => setCheckup((prev) => ({ ...prev, stressLevel: p.level }))}
+                              className={`rounded-xl py-2 px-1 text-center text-[11px] font-semibold border transition-all truncate ${
+                                active
+                                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                                  : "bg-background text-muted-foreground hover:bg-secondary/60"
+                              }`}
+                            >
+                              {p.short}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p className="text-xs text-primary font-medium">{currentPeace.desc}</p>
+                    </div>
+
+                    {/* Checklist Financeiro */}
+                    <div className="space-y-2">
+                      {[
+                        {
+                          id: "chk-debt",
+                          label: "Tenho parcelas ou juros altos no cartão / crédito pessoal",
+                          checked: checkup.hasExpensiveDebt,
+                          toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasExpensiveDebt: val })),
+                        },
+                        {
+                          id: "chk-reserve",
+                          label: "Já tenho reserva de emergência acima de 3 meses",
+                          checked: checkup.hasEmergencyFund,
+                          toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasEmergencyFund: val })),
+                        },
+                        {
+                          id: "chk-home",
+                          label: "Quero financiar imóvel ou reduzir a prestação atual",
+                          checked: checkup.wantsRealEstate,
+                          toggle: (val: boolean) => setCheckup((p) => ({ ...p, wantsRealEstate: val })),
+                        },
+                        {
+                          id: "chk-dependents",
+                          label: "Tenho filhos ou dependentes sem seguro de vida/renda",
+                          checked: checkup.hasDependentsUninsured,
+                          toggle: (val: boolean) => setCheckup((p) => ({ ...p, hasDependentsUninsured: val })),
+                        },
+                        {
+                          id: "chk-invest",
+                          label: "Já invisto todo mês pensando na minha aposentadoria",
+                          checked: checkup.investsMonthly,
+                          toggle: (val: boolean) => setCheckup((p) => ({ ...p, investsMonthly: val })),
+                        },
+                      ].map((item) => (
+                        <button
+                          key={item.id}
+                          id={item.id}
+                          type="button"
+                          onClick={() => item.toggle(!item.checked)}
+                          className={`w-full flex items-center justify-between gap-3 rounded-2xl border p-3 text-left text-xs sm:text-sm transition-all ${
                             item.checked
-                              ? "border-primary bg-primary text-primary-foreground"
-                              : "border-muted-foreground/30 bg-card"
+                              ? "border-primary/40 bg-secondary/70 font-medium text-foreground"
+                              : "bg-background text-muted-foreground hover:bg-secondary/30"
                           }`}
                         >
-                          {item.checked && <Check className="h-3 w-3" />}
-                        </span>
-                      </button>
-                    ))}
+                          <span className="leading-snug">{item.label}</span>
+                          <span
+                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                              item.checked
+                                ? "border-primary bg-primary text-primary-foreground"
+                                : "border-muted-foreground/30 bg-card"
+                            }`}
+                          >
+                            {item.checked && <Check className="h-3 w-3" />}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="rounded-2xl bg-secondary/60 p-3.5 space-y-1">
+                      <div className="text-xs font-bold text-primary">Seu próximo passo mais inteligente:</div>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{diagnostic.actionPlan}</p>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                      <Button
+                        id="emp-btn-save-checkup"
+                        variant="outline"
+                        className="rounded-full h-11 text-xs font-semibold flex-1"
+                        onClick={handleSaveCheckup}
+                        disabled={savingCheckup}
+                      >
+                        {savingCheckup ? "Salvando..." : "Salvar diagnóstico"}
+                      </Button>
+                      <Button
+                        className="rounded-full h-11 text-xs font-semibold flex-1"
+                        onClick={() => setActiveSection("previdencia")}
+                      >
+                        Simular Previdência
+                        <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+                      </Button>
+                    </div>
                   </div>
 
-                  <div className="rounded-2xl bg-secondary/60 p-3.5 space-y-1">
-                    <div className="text-xs font-bold text-foreground">Recomendação Técnica:</div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{diagnostic.actionPlan}</p>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row gap-2 pt-1">
-                    <Button
-                      id="emp-btn-save-checkup"
-                      variant="outline"
-                      className="rounded-full h-11 text-xs font-semibold flex-1"
-                      onClick={handleSaveCheckup}
-                      disabled={savingCheckup}
-                    >
-                      {savingCheckup ? "Salvando..." : "Salvar diagnóstico"}
-                    </Button>
-                    <Button
-                      className="rounded-full h-11 text-xs font-semibold flex-1"
-                      onClick={() => setActiveSection("previdencia")}
-                    >
-                      Simular Previdência
-                      <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
-                    </Button>
+                  {/* Card Didático Recomendado para o Momento */}
+                  <div className="rounded-3xl border border-amber-300/60 bg-amber-50/60 p-5 shadow-sm space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                        <Sparkles className="h-3.5 w-3.5 text-amber-700" />
+                        Guia recomendado para você • {recommendedPill.duration}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-lg font-semibold leading-snug text-foreground">
+                      {recommendedPill.title}
+                    </h3>
+                    <p className="text-xs text-foreground/80 leading-relaxed">{recommendedPill.hook}</p>
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <Button
+                        type="button"
+                        id="emp-btn-open-recommended-guide"
+                        size="sm"
+                        className="rounded-full h-9 px-4 text-xs font-semibold"
+                        onClick={() => setSelectedPill(recommendedPill)}
+                      >
+                        <BookOpen className="mr-1.5 h-3.5 w-3.5" />
+                        Ler guia + desafio rápido
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        className="rounded-full h-9 px-3 text-xs font-semibold text-primary"
+                        onClick={() => setActiveSection("guides")}
+                      >
+                        Ver todos os {FINANCIAL_WELLNESS_PILLS.length} guias
+                      </Button>
+                    </div>
                   </div>
                 </div>
 
@@ -429,9 +493,9 @@ const EmployeeDashboard = ({
                       <div>
                         <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
                           <Wallet className="h-3.5 w-3.5" />
-                          Fluxo de Caixa Mensal
+                          Seu salário trabalhando por você
                         </div>
-                        <h2 className="font-display text-xl font-semibold">Estrutura Salarial 50 / 30 / 20</h2>
+                        <h2 className="font-display text-xl font-semibold">Para onde vai cada real (50 / 30 / 20)</h2>
                       </div>
                       <div className="font-mono-num text-2xl font-bold text-primary">
                         {formatBRL(checkup.monthlyIncome)}
@@ -532,7 +596,7 @@ const EmployeeDashboard = ({
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div>
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                          Reestruturação de Passivos
+                          Alívio Imediato no Bolso
                         </span>
                         <h3 className="font-display text-lg font-semibold mt-0.5">
                           Troca de Dívida Cara vs. Consignado Corporativo
@@ -598,6 +662,12 @@ const EmployeeDashboard = ({
                       <ArrowUpRight className="ml-1.5 h-4 w-4" />
                     </Button>
                   </div>
+
+                  {/* Simulador Instigante: O Efeito Invisível do Tempo */}
+                  <MoneyTimeMachineCard
+                    suggestedMonthly={Math.max(250, Math.min(1200, monthlyRelief || monthlySavingsCapacity))}
+                    onExplorePrevidencia={() => setActiveSection("previdencia")}
+                  />
                 </div>
               </div>
             )}
@@ -674,34 +744,97 @@ const EmployeeDashboard = ({
               </section>
             )}
 
-            {/* SEÇÃO 4: GUIAS RÁPIDOS DE 5 MIN */}
+            {/* SEÇÃO 4: GUIAS DIDÁTICOS & TRILHA INTERATIVA DE 5 MIN */}
             {activeSection === "guides" && (
-              <section className="space-y-4">
-                <div className="space-y-1">
-                  <h2 className="font-display text-2xl font-bold">Pílulas de Educação Financeira</h2>
-                  <p className="text-xs sm:text-sm text-muted-foreground">
-                    Guias diretos de 5 minutos sobre reserva, crédito inteligente, moradia e previdência.
-                  </p>
+              <section className="space-y-5">
+                <div className="rounded-3xl border bg-card p-5 sm:p-6 shadow-sm space-y-4">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="space-y-1">
+                      <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        Trilha de Clareza Financeira • Sem economês
+                      </div>
+                      <h2 className="font-display text-2xl font-bold">
+                        Guias práticos de 5 minutos com exemplos reais e desafios
+                      </h2>
+                      <p className="text-xs sm:text-sm text-muted-foreground">
+                        Cada guia traz contas reais do dia a dia, mitos desmontados, 3 passos práticos e um desafio
+                        relâmpago.
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl bg-secondary/70 px-4 py-3 text-left sm:text-right shrink-0">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                        Seu progresso
+                      </div>
+                      <div className="font-mono-num text-xl font-bold text-foreground">
+                        {completedCount} de {FINANCIAL_WELLNESS_PILLS.length}{" "}
+                        <span className="text-xs font-normal text-muted-foreground">concluídos</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
+                    <div
+                      className="h-full bg-primary transition-all duration-300"
+                      style={{
+                        width: `${Math.round((completedCount / FINANCIAL_WELLNESS_PILLS.length) * 100)}%`,
+                      }}
+                    />
+                  </div>
+
+                  {/* Filtros por tema */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {FINANCIAL_PILL_CATEGORIES.map((cat) => {
+                      const active = guideCategory === cat;
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() => setGuideCategory(cat)}
+                          className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                            active
+                              ? "bg-primary text-primary-foreground shadow-sm"
+                              : "bg-background border text-muted-foreground hover:text-foreground hover:border-primary/40"
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {FINANCIAL_WELLNESS_PILLS.map((pill) => {
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {filteredPills.map((pill) => {
                     const isDone = Boolean(completedPills[pill.id]);
+                    const isRecommended = pill.id === recommendedPill.id;
                     return (
                       <button
                         type="button"
                         key={pill.id}
+                        id={`guide-card-${pill.id}`}
                         onClick={() => setSelectedPill(pill)}
-                        className="text-left rounded-3xl border bg-card p-5 shadow-sm hover:border-primary transition-colors flex flex-col justify-between space-y-4"
+                        className={`text-left rounded-3xl border bg-card p-5 shadow-sm hover:border-primary hover:shadow-md transition-all flex flex-col justify-between space-y-4 ${
+                          isRecommended ? "border-primary/50 ring-1 ring-primary/15" : ""
+                        }`}
                       >
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between text-xs">
+                        <div className="space-y-2.5">
+                          <div className="flex items-center justify-between gap-2 text-xs">
                             <span className="font-semibold text-primary">{pill.category}</span>
                             <span className="text-muted-foreground">{pill.duration}</span>
                           </div>
-                          <h3 className="font-display text-lg font-semibold leading-snug">{pill.title}</h3>
-                          <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                            {pill.description}
+                          {isRecommended && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-900">
+                              <Sparkles className="h-3 w-3" />
+                              Recomendado para você
+                            </span>
+                          )}
+                          <h3 className="font-display text-lg font-semibold leading-snug text-foreground">
+                            {pill.title}
+                          </h3>
+                          <p className="rounded-xl bg-secondary/45 p-2.5 text-xs text-foreground/85 leading-relaxed line-clamp-3">
+                            “{pill.hook}”
                           </p>
                         </div>
 
@@ -710,12 +843,18 @@ const EmployeeDashboard = ({
                             <BookOpen className="h-3.5 w-3.5" />
                             Abrir guia
                           </span>
-                          {isDone && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 font-semibold text-primary">
-                              <Check className="h-3 w-3" />
-                              Concluído
+                          <div className="flex items-center gap-1.5">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-background border px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                              <HelpCircle className="h-3 w-3 text-primary" />
+                              Desafio
                             </span>
-                          )}
+                            {isDone && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 font-semibold text-primary">
+                                <Check className="h-3 w-3" />
+                                Feito
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </button>
                     );
@@ -806,37 +945,14 @@ const EmployeeDashboard = ({
         </DialogContent>
       </Dialog>
 
-      {/* Modal de Leitura dos Guias */}
-      <Dialog open={Boolean(selectedPill)} onOpenChange={(open) => !open && setSelectedPill(null)}>
-        <DialogContent className="sm:max-w-lg rounded-3xl max-h-[85vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="font-display text-xl">{selectedPill?.title}</DialogTitle>
-            <DialogDescription>
-              {selectedPill?.category} • Leitura de {selectedPill?.duration}
-            </DialogDescription>
-          </DialogHeader>
-
-          {selectedPill && (
-            <div className="space-y-3 py-2 text-sm leading-relaxed whitespace-pre-line text-foreground/90">
-              {selectedPill.content.replace(/\*\*/g, "")}
-            </div>
-          )}
-
-          <DialogFooter>
-            <Button
-              className="rounded-full h-11 px-6 font-semibold w-full sm:w-auto"
-              onClick={() => {
-                if (selectedPill) {
-                  setCompletedPills((prev) => ({ ...prev, [selectedPill.id]: true }));
-                }
-                setSelectedPill(null);
-              }}
-            >
-              Concluir leitura
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {/* Modal Interativo e Didático dos Guias */}
+      <FinancialGuideModal
+        pill={selectedPill}
+        isCompleted={Boolean(selectedPill && completedPills[selectedPill.id])}
+        onClose={() => setSelectedPill(null)}
+        onComplete={(pillId) => setCompletedPills((prev) => ({ ...prev, [pillId]: true }))}
+        onNavigateTab={(tab) => setActiveSection(tab)}
+      />
     </div>
   );
 };

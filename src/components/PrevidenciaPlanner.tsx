@@ -126,6 +126,31 @@ export const PrevidenciaPlanner = ({
         </div>
       </div>
 
+      {/* Mini-guia didático: PGBL vs VGBL em 15 segundos */}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <div className="rounded-2xl border bg-card p-4 space-y-1 shadow-sm">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-primary">Quando usar PGBL</div>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Faz <strong>declaração completa do IR</strong> e contribui para o INSS? Você pode abater até{" "}
+            <strong>12% da renda bruta anual</strong> e receber restituição todo ano.
+          </p>
+        </div>
+        <div className="rounded-2xl border bg-card p-4 space-y-1 shadow-sm">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-primary">Quando usar VGBL</div>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Faz <strong>declaração simplificada</strong>, é isento(a) ou quer investir além dos 12%? No VGBL o imposto
+            no resgate incide <strong>só sobre o lucro</strong>.
+          </p>
+        </div>
+        <div className="rounded-2xl border bg-secondary/50 p-4 space-y-1 shadow-sm">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-primary">Segredo dos 10%</div>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Na tabela regressiva, após 10 anos o imposto cai para <strong>apenas 10%</strong> — menor do que qualquer
+            CDB ou Tesouro Direto, e ainda aceita portabilidade gratuita.
+          </p>
+        </div>
+      </div>
+
       {/* Controles Atuariais + Gráfico de Curva Patrimonial */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Parâmetros */}

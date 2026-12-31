@@ -166,44 +166,44 @@ export function getDiagnosticSummary(state: FinancialCheckupState): {
 
   if (state.hasExpensiveDebt) {
     return {
-      headline: "Prioridade #1: Estancar juros caros e aliviar sua mente",
+      headline: "Primeiro passo: estancar juros altos e devolver leveza para o seu mês",
       actionPlan:
-        "Juros de cartão ou crédito pessoal acima de 6% a.m. drenam sua renda e aumentam o estresse diário. Antes de investir, troque esse passivo por uma linha consignada corporativa muito mais barata.",
+        "Juros de cartão ou crédito pessoal drenam sua energia e aumentam o estresse no dia a dia. Antes de pensar em investir, vale trocar essa dívida cara por uma linha corporativa com parcela bem menor — o alívio aparece já no próximo mês.",
       priorityCategories: priorities,
     };
   }
 
   if (!state.hasEmergencyFund) {
     return {
-      headline: "Prioridade #1: Construir seu colchão de tranquilidade (3 a 6 meses)",
+      headline: "Primeiro passo: montar seu colchão de paz (de 3 a 6 meses)",
       actionPlan:
-        "Você não possui dívidas caras, mas está exposto a imprevistos. Direcione 20% do orçamento para liquidez diária segura (Tesouro Selic / CDB 100% CDI) e proteja seus dependentes.",
+        "Ótima notícia: você está longe de dívidas caras! O próximo movimento é criar sua reserva de emergência em liquidez diária segura (Tesouro Selic ou CDB 100% CDI) — ela é o melhor remédio contra sustos e noites mal dormidas.",
       priorityCategories: priorities,
     };
   }
 
   if (state.hasDependentsUninsured) {
     return {
-      headline: "Prioridade #1: Blindar quem depende da sua renda",
+      headline: "Primeiro passo: blindar quem depende da sua renda",
       actionPlan:
-        "Seu fluxo mensal está saudável, porém sua família está descoberta em caso de imprevisto médico ou perda temporária de capacidade produtiva.",
+        "Suas contas estão organizadas, mas sua família ainda fica vulnerável em caso de imprevisto médico ou afastamento temporário. Uma proteção coletiva custa bem pouco por mês e garante tranquilidade em vida.",
       priorityCategories: priorities,
     };
   }
 
   if (state.wantsRealEstate) {
     return {
-      headline: "Prioridade #1: Estruturar aquisição ou redução de custo imobiliário",
+      headline: "Primeiro passo: economizar anos no seu plano imobiliário",
       actionPlan:
-        "Com orçamento equilibrado, compare o Custo Efetivo Total (CET) entre bancos ou avalie portabilidade de financiamento para economizar dezenas de milhares de reais no longo prazo.",
+        "Com o orçamento em dia, vale comparar o Custo Efetivo Total (CET) entre bancos ou simular portabilidade e amortização com FGTS — pequenas diferenças na taxa viram dezenas de milhares de reais no seu bolso.",
       priorityCategories: priorities,
     };
   }
 
   return {
-    headline: "Estrutura Sólida: Hora de acelerar patrimônio e eficiência fiscal",
+    headline: "Base forte! Agora é hora de fazer o dinheiro trabalhar por você",
     actionPlan:
-      "Você já venceu o estresse financeiro básico. O próximo nível é otimizar rentabilidade líquida acima da inflação e aproveitar benefícios fiscais na declaração de IR.",
+      "Você já superou o aperto básico. O próximo nível é multiplicar patrimônio acima da inflação e aproveitar benefícios fiscais (como o PGBL no Imposto de Renda) para construir liberdade lá na frente.",
     priorityCategories: priorities,
   };
 }
